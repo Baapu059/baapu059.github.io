@@ -4,64 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Maa's Sehat</title>
-<meta name="theme-color" content="#04211d">
-<meta name="description" content="Maa's personal health companion: meal photos, liver-friendly tracking and Sakhi, a talking assistant.">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="description" content="A personal health companion: Google sign-in, meal photo nutrition, liver-friendly tracking and Sakhi, a talking assistant in English, Hindi and Telugu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#04211d;--deep:#073a33;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.13);--ink:#f6f2e7;--mut:#a7c3b8;--mari:#ffb020;--saff:#ff7a3d;--leaf:#35e08f;--chili:#ff5a5f;--sky:#5ad1ff;--pink:#ff6fb1}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#14201a;--mut:#69766f;--line:#ebe7de;--g:#0e6b4a;--g2:#16916a;--gs:#e5f3ec;--t:#e8a10c;--ts:#fff5da;--o:#ff7a45;--os:#fff0e8;--r:#d9463f;--rs:#fde9e7;--b:#2f7fe8;--bs:#e8f1fd;--sh:0 1px 2px rgba(20,40,30,.05),0 10px 30px -12px rgba(20,40,30,.14)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--night);color:var(--ink)}
-body{font:18px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.08;margin:0 0 8px;text-wrap:balance}h1{font-size:clamp(32px,8vw,46px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:19px}
-p{margin:0 0 10px}.mut{color:var(--mut)}.small{font-size:15px}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 Outfit,"Noto Sans Devanagari","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.12;margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}h1{font-size:clamp(28px,7vw,36px);font-weight:800}h2{font-size:20px;font-weight:700}h3{font-size:17px;font-weight:700}
+p{margin:0 0 8px}.mut{color:var(--mut)}.small{font-size:14.5px}.tiny{font-size:13px}
+button,.btn{font:600 17px/1 inherit;font-family:inherit;min-height:52px;padding:0 22px;border-radius:16px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:#fff;text-decoration:none;transition:transform .12s,background .2s}
+button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:wait}
+.ghost{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line)!important}
+.soft{background:var(--gs)!important;color:var(--g)!important}
+.link{background:none!important;color:var(--g)!important;min-height:44px;padding:0 4px;font-size:15.5px}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:17px;width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--g2);outline:none}
+label.f{display:block;margin:0 0 14px;font-weight:500}label.f>span{display:block;margin-bottom:6px;font-size:15px;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.hide{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:30px;background:var(--gs);color:var(--g);white-space:nowrap}.pill.mid{background:var(--ts);color:#9a6700}.pill.low{background:var(--rs);color:var(--r)}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;padding:12px 18px;border-radius:14px;max-width:92vw;z-index:90;display:none;box-shadow:var(--sh)}
+.screen{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;display:none;padding:calc(18px + env(safe-area-inset-top)) 18px 30px}.screen.on{display:block}
+main{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 16px;display:none}main.on{display:block}
+.view{display:none;animation:in .35s ease}.view.on{display:block}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<!-- background: aurora + diya sparks -->
-<style>
-.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#0b5446 0%,var(--night) 60%)}
-.sky i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
-.sky i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-25vmax;background:radial-gradient(circle,#ff7a3d55,transparent 65%)}
-.sky i:nth-child(2){width:55vmax;height:55vmax;right:-25vmax;top:20vh;background:radial-gradient(circle,#35e08f40,transparent 65%);animation-duration:28s}
-.sky i:nth-child(3){width:50vmax;height:50vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#ffb02045,transparent 65%);animation-duration:34s}
-@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
-#sparks{position:fixed;inset:0;z-index:-1;pointer-events:none}
-main{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
-.card{background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);border-radius:28px;padding:20px;margin-bottom:18px;box-shadow:0 20px 50px -25px #000a,inset 0 1px 0 #ffffff1a}
-.view{display:none;animation:rise .45s cubic-bezier(.2,.8,.2,1)}.view.on{display:block}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-button,.btn{font:700 18px/1 "Baloo 2",Mukta,sans-serif;min-height:56px;padding:0 24px;border-radius:18px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#2a1500;background:linear-gradient(135deg,var(--mari),var(--saff));box-shadow:0 10px 24px -10px var(--saff);text-decoration:none}
-button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:wait}
-button.ghost,.btn.ghost{background:var(--glass2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}button.leaf{background:linear-gradient(135deg,#7dffb9,var(--leaf));box-shadow:0 10px 24px -12px var(--leaf)}button.warn{background:var(--chili);color:#fff}button.link{background:none;box-shadow:none;color:var(--mari);min-height:44px;padding:0 6px;font-size:16px}
-:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
-input,select,textarea{font:inherit;font-size:18px;width:100%;min-height:56px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:#00000038;color:var(--ink)}select option{background:#073a33}textarea{min-height:92px}
-label.f{display:block;margin:0 0 14px;font-weight:500}label.f>span{display:block;margin-bottom:6px}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:3px 12px;border-radius:30px;background:#35e08f22;color:var(--leaf);white-space:nowrap}.pill.mid{background:#ffb02022;color:var(--mari)}.pill.low{background:#ff5a5f22;color:#ff8f92}
-.toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--night);font-weight:700;padding:12px 20px;border-radius:16px;max-width:90vw;z-index:50;display:none}
-.hide{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-</style>
-<div class="sky"><i></i><i></i><i></i></div><canvas id="sparks"></canvas>
-<!-- Sakhi template (reused) -->
+
+<!-- Sakhi illustration (template, ids made unique on mount) -->
 <style>
 .sakhi{display:block;width:100%;height:auto;overflow:visible}
-.sakhi .bob{animation:bob 4.5s ease-in-out infinite;transform-origin:100px 200px}@keyframes bob{50%{transform:translateY(-3px) rotate(-.6deg)}}
+.sakhi .bob{animation:bob 4.5s ease-in-out infinite;transform-origin:100px 200px}@keyframes bob{50%{transform:translateY(-2px) rotate(-.5deg)}}
 .sakhi .eyes{animation:blink 5s infinite;transform-origin:100px 98px}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.sakhi .mouth{transform-origin:100px 127px;transition:transform .12s}
-.talking .sakhi .mouth{animation:talk .26s ease-in-out infinite alternate}@keyframes talk{from{transform:scale(1,.7)}to{transform:scale(1.05,1.8)}}
-.halo{position:relative;border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#ffb02055,#ff7a3d22 45%,transparent 70%)}
-.halo::after{content:"";position:absolute;inset:4%;border-radius:50%;border:3px solid transparent;transition:.3s}
-.listening .halo::after{border-color:var(--leaf);box-shadow:0 0 0 0 #35e08f88;animation:pulse 1.2s infinite}
-.thinking .halo::after{border-color:var(--mari);border-style:dashed;animation:spin 3s linear infinite}
-.talking .halo::after{border-color:var(--saff);box-shadow:0 0 30px #ff7a3d88}
-@keyframes pulse{to{box-shadow:0 0 0 22px #35e08f00}}@keyframes spin{to{transform:rotate(360deg)}}
-.halo svg{position:absolute;left:8%;top:3%;width:84%;height:auto}
+.sakhi .mouth{transform-origin:100px 127px}
+.talking .sakhi .mouth{animation:talk .24s ease-in-out infinite alternate}@keyframes talk{from{transform:scale(1,.7)}to{transform:scale(1.05,1.8)}}
+.av{position:relative;border-radius:50%;aspect-ratio:1;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff7e6,#ffe3b8 60%,#f8cf8c)}
+.av svg{position:absolute;left:6%;top:6%;width:88%;height:auto}
+.ring-st{position:relative}.ring-st::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;transition:.25s}
+.listening .ring-st::after{border-color:var(--g2);animation:pulse 1.2s infinite}.thinking .ring-st::after{border-color:var(--t);border-style:dashed;animation:spin 3s linear infinite}.talking .ring-st::after{border-color:var(--o)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #16916a66}100%{box-shadow:0 0 0 18px #16916a00}}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
-<template id="sakhiT"><div class="halo"><svg class="sakhi" viewBox="0 0 200 220" aria-hidden="true">
-<defs><radialGradient id="skn" cx=".45" cy=".38" r=".75"><stop offset="0" stop-color="#e7ab82"/><stop offset="1" stop-color="#b8744d"/></radialGradient>
-<linearGradient id="dup" x1="0" x2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffc23d"/></linearGradient>
-<linearGradient id="kur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1bbf8c"/><stop offset="1" stop-color="#0a6a52"/></linearGradient></defs>
+<template id="sakhiT"><div class="av"><svg class="sakhi" viewBox="0 0 200 220" aria-hidden="true">
+<defs><radialGradient id="skn" cx=".45" cy=".38" r=".75"><stop offset="0" stop-color="#e9b08a"/><stop offset="1" stop-color="#b8744d"/></radialGradient>
+<linearGradient id="dup" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffc23d"/></linearGradient>
+<linearGradient id="kur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18a173"/><stop offset="1" stop-color="#0a5c43"/></linearGradient></defs>
 <g class="bob">
 <path d="M50 100C40 36 160 36 150 100L158 156C150 176 50 176 42 156Z" fill="#1d100c"/>
 <path d="M150 120C166 140 164 176 150 196" stroke="#1d100c" stroke-width="14" fill="none" stroke-linecap="round"/>
@@ -70,453 +62,710 @@ label.f{display:block;margin:0 0 14px;font-weight:500}label.f>span{display:block
 <path d="M40 222C46 184 66 168 90 164L74 222Z" fill="url(#dup)"/>
 <path d="M88 138V162C94 170 106 170 112 162V138Z" fill="#a8653f"/>
 <ellipse cx="57" cy="104" rx="8" ry="12" fill="#c27f58"/><ellipse cx="143" cy="104" rx="8" ry="12" fill="#c27f58"/>
-<circle cx="57" cy="119" r="3.5" fill="#ffc94a"/><path d="M51 123h12l-6 10z" fill="#ffc94a"/><circle cx="143" cy="119" r="3.5" fill="#ffc94a"/><path d="M137 123h12l-6 10z" fill="#ffc94a"/>
+<circle cx="57" cy="119" r="3.5" fill="#e8a10c"/><path d="M51 123h12l-6 10z" fill="#e8a10c"/><circle cx="143" cy="119" r="3.5" fill="#e8a10c"/><path d="M137 123h12l-6 10z" fill="#e8a10c"/>
 <ellipse cx="100" cy="100" rx="44" ry="50" fill="url(#skn)"/>
 <path d="M55 96C56 58 80 44 100 49C120 44 144 58 145 96C138 74 120 61 101 60C82 61 64 72 55 96Z" fill="#1d100c"/>
 <path d="M72 84q10-6 20-1M108 83q10-5 20 1" stroke="#2a1510" stroke-width="3" fill="none" stroke-linecap="round"/>
 <g class="eyes"><ellipse cx="82" cy="98" rx="8.5" ry="6.5" fill="#fff"/><circle cx="83" cy="98.5" r="4.6" fill="#2b1a12"/><circle cx="84.8" cy="96.6" r="1.5" fill="#fff"/>
 <ellipse cx="118" cy="98" rx="8.5" ry="6.5" fill="#fff"/><circle cx="119" cy="98.5" r="4.6" fill="#2b1a12"/><circle cx="120.8" cy="96.6" r="1.5" fill="#fff"/>
 <path d="M73 93q9-6 18 0M109 93q9-6 18 0" stroke="#1d100c" stroke-width="2" fill="none"/></g>
-<circle cx="100" cy="79" r="3.2" fill="#e3263b"/>
+<circle cx="100" cy="79" r="3.2" fill="#d9263b"/>
 <path d="M99 102q-4 11 0 14q3 1 6-1" stroke="#94532f" fill="none" stroke-width="2" stroke-linecap="round"/>
-<ellipse cx="72" cy="117" rx="8" ry="5" fill="#ff6f6f" opacity=".35"/><ellipse cx="128" cy="117" rx="8" ry="5" fill="#ff6f6f" opacity=".35"/>
+<ellipse cx="72" cy="117" rx="8" ry="5" fill="#ff6f6f" opacity=".3"/><ellipse cx="128" cy="117" rx="8" ry="5" fill="#ff6f6f" opacity=".3"/>
 <g class="mouth"><path d="M87 124q13 11 26 0q-13 6-26 0Z" fill="#8e2c2c"/><path d="M90 125.5q10 3 20 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/></g>
 </g></svg></div></template>
-<main>
+
+<!-- SPLASH / SIGN IN -->
+<style>
+.si{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:18px;justify-content:center;text-align:center}
+.si .hero{width:170px;margin:0 auto}
+.si h1{font-size:clamp(30px,8vw,40px)}
+.gbtn{width:100%;background:#fff!important;color:#1f1f1f!important;border:1.5px solid #dadce0!important;font-weight:600;min-height:58px;font-size:18px}
+.gbtn svg{width:22px;height:22px}
+.langs{display:flex;gap:8px;justify-content:center}.langs button{min-height:44px;padding:0 16px;background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600;font-size:16px}.langs button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.warn{background:var(--ts);border-radius:16px;padding:12px 14px;text-align:left;font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:13.5px;color:var(--mut)}.feat b{display:block;font-size:22px;color:var(--ink)}
+</style>
+<div class="screen on" id="splash"><div class="si"><div class="hero"><div class="sk"></div></div><p class="mut" id="splashTxt">Loading…</p></div></div>
+<div class="screen" id="signin"><div class="si">
+  <div class="langs" id="siLangs"></div>
+  <div class="hero"><div class="sk"></div></div>
+  <div><h1 data-t="siTitle"></h1><p class="mut" data-t="siSub"></p></div>
+  <div class="feat"><div><b>📷</b><span data-t="fPhoto"></span></div><div><b>🗣️</b><span data-t="fTalk"></span></div><div><b>💊</b><span data-t="fMeds"></span></div></div>
+  <div class="warn" id="wvWarn" hidden data-t="siWv"></div>
+  <button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="siBtn"></span></button>
+  <button class="link" id="localBtn" data-t="siLocal"></button>
+</div></div>
+
+<!-- ONBOARDING -->
+<style>
+.ob{max-width:500px;margin:0 auto}
+.obTop{display:flex;align-items:center;gap:14px;margin:8px 0 16px}.obTop .sk{width:76px;flex:none}
+.bubble{background:#fff;border-radius:22px 22px 22px 6px;padding:14px 16px;box-shadow:var(--sh);font-size:19px;font-weight:500;line-height:1.35}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;background:var(--g2);border-radius:6px;transition:width .3s}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choices button{background:#fff;color:var(--ink);border:1.5px solid var(--line);min-height:60px;font-weight:600;font-size:17px;text-align:center;line-height:1.2;padding:8px 10px}.choices button[aria-pressed=true]{background:var(--gs);border-color:var(--g2);color:var(--g)}
+.choices.one{grid-template-columns:1fr}
+.big input{font-size:24px;font-weight:600;text-align:center}
+</style>
+<div class="screen" id="onb"><div class="ob">
+  <div class="prog"><i id="obProg"></i></div>
+  <div class="obTop"><div class="sk"></div><div class="bubble" id="obQ"></div></div>
+  <div id="obBody"></div>
+  <div class="row" style="margin-top:18px"><button class="ghost" id="obBack" data-t="back"></button><button id="obNext" data-t="next"></button></div>
+</div></div>
+
+<main id="app">
 <!-- HOME -->
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.brand{font:800 20px "Baloo 2";color:var(--mari);letter-spacing:.2px}
-.greet{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;margin:6px 0 18px;cursor:pointer}
-.bubble{position:relative;background:var(--ink);color:#21160b;border-radius:24px 24px 24px 6px;padding:14px 18px;font-size:18px;line-height:1.4;box-shadow:0 14px 30px -14px #000}
-.bubble b{font-family:"Baloo 2";font-size:20px}.bubble .hint{display:block;margin-top:6px;font-size:14px;color:#7a5a2a;font-weight:700}
-.alert{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#ff7a3d33,#ffb02022);border:1px solid #ffb02066;border-radius:22px;padding:14px 16px;margin-bottom:12px}
-.thali{position:relative;max-width:420px;margin:0 auto}.thali svg{width:100%;height:auto;display:block;overflow:visible}
-.thali .wave{animation:wave 2.6s linear infinite}@keyframes wave{to{transform:translateX(34px)}}
-.thali .liq{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.thali text{font-family:"Baloo 2";font-weight:800;paint-order:stroke;stroke:#0008;stroke-width:3px;fill:#fff}
-.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.legend div{background:#00000030;border-radius:16px;padding:10px 12px;border-left:5px solid var(--c)}.legend b{display:block;font-family:"Baloo 2";font-size:20px;line-height:1.1}.legend span{font-size:14px;color:var(--mut)}
-.legend .over{background:#ff5a5f22}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.duo .card{margin:0}
-.glasses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
-.glasses button{background:none;box-shadow:none;padding:0;min-height:58px;border-radius:12px}.glasses svg{width:38px;height:54px}
-.glasses .w{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:translateY(100%);transform-box:fill-box;transform-origin:bottom}.glasses .full .w{transform:none}
-.med{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.med:first-child{border-top:0}
-.med .t{font:800 20px "Baloo 2";color:var(--mari);min-width:74px;white-space:nowrap}.med .n{flex:1}.med button{min-height:48px;padding:0 16px;font-size:16px}.med.done .n{text-decoration:line-through;opacity:.6}
-.meal{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.meal:first-child{border-top:0}
-.meal img,.meal .ph{width:72px;height:72px;border-radius:20px;object-fit:cover;flex:none;background:#00000040;box-shadow:0 8px 20px -8px #000}
-.meal .k{font:800 20px "Baloo 2";white-space:nowrap;color:var(--mari)}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin-top:10px}
-.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:14px;color:var(--mut)}
-.week i{width:72%;max-width:38px;border-radius:12px 12px 4px 4px;background:linear-gradient(var(--leaf),#0b7a55);min-height:4px;transition:height 1s}.week i.over{background:linear-gradient(var(--mari),var(--saff))}.week .td{color:var(--ink);font-weight:700}
-.ai ul{padding-left:22px;margin:6px 0 10px}.ai li{margin-bottom:4px}.ai p{margin-bottom:8px}
-.gauge text{font-family:"Baloo 2";font-weight:800;fill:var(--ink)}
-@media(max-width:560px){.duo{grid-template-columns:1fr}.greet{grid-template-columns:104px minmax(0,1fr)}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px}
+.hdr .me{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--gs);flex:none;border:2px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;font-weight:700;color:var(--g);padding:0;min-height:0}
+.hello{font-size:15px;color:var(--mut)}.hello b{display:block;font-size:26px;color:var(--ink);line-height:1.1;font-weight:800}
+.sban{background:linear-gradient(135deg,#0c5d41,#16916a);color:#fff;border-radius:24px;padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px;box-shadow:0 14px 30px -16px #0c5d41}
+.sban .msg{font-size:16.5px;line-height:1.4}.sban .msg b{font-size:18px}.sban .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.sban .acts button{min-height:42px;padding:0 14px;font-size:15px;background:#ffffff22;color:#fff;border-radius:12px}
+.sban .acts button.pri{background:#fff;color:var(--g)}
+.alert{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--os);border:1.5px solid #ffd2bd;border-radius:18px;padding:12px 14px;margin-bottom:12px}.alert button{min-height:44px;padding:0 16px;font-size:15px}
+.today{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}
+.rings{position:relative;aspect-ratio:1}.rings svg{width:100%;height:100%;transform:rotate(-90deg)}.rings .arc{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.rings .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rings .c b{font-size:28px;line-height:1;font-weight:800}
+.lg div{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.lg div:last-child{border:0}.lg i{width:10px;height:10px;border-radius:50%;flex:none}.lg span{flex:1;font-size:15px}.lg b{font-size:16px;white-space:nowrap}.lg small{color:var(--mut);font-weight:500}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:14px}
+.bar .l{display:flex;justify-content:space-between;gap:6px;font-size:14px}.bar .l span:last-child{color:var(--mut);white-space:nowrap}.bar .tr{height:8px;border-radius:6px;background:#f0ede6;overflow:hidden;margin-top:4px}.bar .tr i{display:block;height:100%;border-radius:6px;background:var(--g2);transition:width 1s}.bar.lim .tr i{background:var(--t)}.bar.over .tr i{background:var(--r)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}.duo .card{margin:0}
+.liv{display:flex;align-items:baseline;gap:6px}.liv b{font-size:38px;font-weight:800;line-height:1}
+.livbar{height:10px;border-radius:6px;background:linear-gradient(90deg,#d9463f,#e8a10c,#16916a);position:relative;margin:10px 0 8px}.livbar i{position:absolute;top:-4px;width:6px;height:18px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left 1s}
+.drops{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.drops button{background:none;padding:0;min-height:40px;width:30px;color:#cfd8dc}.drops button.full{color:var(--b)}.drops svg{width:26px;height:34px}
+.med{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.med:first-child{border:0}.med .t{font-weight:700;color:var(--g);min-width:72px;white-space:nowrap}.med .n{flex:1}.med button{min-height:42px;padding:0 14px;font-size:14.5px}.med.done .n{text-decoration:line-through;color:var(--mut)}
+.meal{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.meal:first-child{border:0}
+.meal img,.meal .ph{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none;background:var(--gs)}
+.meal .k{font-weight:700;white-space:nowrap}.meal .k small{display:block;color:var(--mut);font-weight:500;font-size:12px;text-align:right}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:140px;margin-top:8px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mut)}
+.week i{width:70%;max-width:32px;border-radius:8px 8px 3px 3px;background:var(--g2);min-height:3px;transition:height 1s}.week i.over{background:var(--t)}.week .td{color:var(--ink);font-weight:700}
+.ai ul{padding-left:20px;margin:6px 0}.ai li{margin-bottom:3px}
+@media(max-width:480px){.today{grid-template-columns:1fr}.rings{max-width:210px;margin:0 auto;width:100%}.duo{grid-template-columns:1fr}}
 </style>
 <section class="view on" id="v-home">
-<div class="top"><span class="brand" id="brand">Maa's Sehat</span><span class="small mut" id="dateLine"></span></div>
-<div class="greet" id="greet" role="button" tabindex="0" aria-label="Talk to Sakhi"><div class="sk" id="skHome"></div>
-<div class="bubble" id="greetTxt"><b>Namaste Maa!</b><br>I'm Sakhi. Show me your plate and I'll tell you what's good in it.<span class="hint">Tap me to talk</span></div></div>
-<div id="alerts"></div>
-<div class="card">
-<div class="row" style="align-items:baseline;justify-content:space-between"><h2 style="flex:none">Today's thali</h2><span class="small mut" style="flex:none">bowls fill as you eat</span></div>
-<div class="thali" id="thali"></div>
-<div class="legend" id="legend"></div>
-</div>
-<div class="duo" style="margin-bottom:18px">
-<div class="card"><h2>Liver meter</h2><div id="gauge"></div><p class="small mut" id="gaugeTxt"></p></div>
-<div class="card"><h2>Paani</h2><p class="small mut" id="waterTxt"></p><div class="glasses" id="glasses"></div></div>
-</div>
-<div class="card" id="medCard"><h2>Medicines today</h2><div id="medList"></div></div>
-<div class="card"><h2>What's missing today?</h2><p class="small mut">Sakhi looks at everything you ate and tells you what to eat next.</p><div id="review" class="ai"></div><button id="reviewBtn">Ask Sakhi</button></div>
-<div class="card"><h2>Today's meals</h2><div id="mealList"></div></div>
-<div class="card"><h2>This week</h2><p class="small mut">Calories each day. Orange means over the target.</p><div class="week" id="week"></div></div>
+  <div class="hdr"><div class="hello"><span id="hDate"></span><b id="hName"></b></div><button class="me" id="meBtn" aria-label="Profile"></button></div>
+  <div class="sban" id="sban"><div class="ring-st"><div class="sk"></div></div><div><div class="msg" id="gTxt"></div><div class="acts"><button class="pri" id="talkBtn" data-t="talkBtn"></button><button id="hearBtn" aria-label="Hear"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button></div></div></div>
+  <div id="alerts"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="flex:none" data-t="today"></h2><span class="pill" id="livPill" style="flex:none"></span></div>
+    <div class="today"><div class="rings" id="rings"></div><div class="lg" id="ringLg"></div></div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="duo">
+    <div class="card"><h3 data-t="liver"></h3><div class="liv"><b id="livN">–</b><span class="mut">/ 10</span></div><div class="livbar"><i id="livI" style="left:0%"></i></div><p class="small mut" id="livTxt"></p></div>
+    <div class="card"><h3 data-t="water"></h3><p class="small mut" id="wTxt"></p><div class="drops" id="drops"></div></div>
+  </div>
+  <div class="card" id="medCard"><h2 data-t="meds"></h2><div id="medList"></div></div>
+  <div class="card"><h2 data-t="missT"></h2><p class="small mut" data-t="missS"></p><div id="review" class="ai"></div><button class="soft" id="reviewBtn" data-t="askSakhi"></button></div>
+  <div class="card"><h2 data-t="meals"></h2><div id="mealList"></div></div>
+  <div class="card"><h2 data-t="week"></h2><p class="small mut" data-t="weekS"></p><div class="week" id="week"></div></div>
 </section>
-<!-- SNAP MEAL -->
+
+<!-- SNAP -->
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{background:var(--glass2);color:var(--ink);box-shadow:none;border:1px solid var(--line);min-height:48px;padding:0 16px;font:600 17px Mukta}.chips button[aria-pressed=true]{background:linear-gradient(135deg,var(--mari),var(--saff));color:#2a1500;border-color:transparent}
-.finder{position:relative;display:grid;place-items:center;min-height:300px;border-radius:30px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 45%,#0b5446,#03181a 75%)}
-.finder::before,.finder::after{content:"";position:absolute;inset:18px;border:4px solid var(--mari);border-radius:22px;clip-path:polygon(0 0,22% 0,22% 4px,4px 4px,4px 22%,0 22%,0 78%,4px 78%,4px calc(100% - 4px),22% calc(100% - 4px),22% 100%,78% 100%,78% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 78%,100% 78%,100% 22%,calc(100% - 4px) 22%,calc(100% - 4px) 4px,78% 4px,78% 0,100% 0,100% 100%,0 100%);pointer-events:none;z-index:2}
-.finder::after{display:none}
-.finder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.finder .cta{position:relative;z-index:1;text-align:center}.finder .cta svg{width:92px;height:92px;filter:drop-shadow(0 10px 20px #000)}
-.scan{position:absolute;left:18px;right:18px;height:4px;top:18px;background:linear-gradient(90deg,transparent,var(--leaf),transparent);box-shadow:0 0 24px var(--leaf);z-index:3;display:none;animation:scan 1.6s ease-in-out infinite alternate}.scanning .scan{display:block}@keyframes scan{to{top:calc(100% - 22px)}}
-.nut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.nut div{background:#00000030;border-radius:16px;padding:10px;text-align:center}.nut b{display:block;font:800 22px "Baloo 2"}.nut span{font-size:13px;color:var(--mut)}
-.react{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
-@media(max-width:440px){.nut{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}.chips button{flex:none;background:#fff;color:var(--ink);border:1.5px solid var(--line);min-height:44px;padding:0 16px;font-weight:600;font-size:15px}.chips button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.cam{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:24px;overflow:hidden;cursor:pointer;background:#10231b;color:#fff;text-align:center}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .cta{position:relative;z-index:2}.cam .shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;margin:0 auto 10px}.cam .shutter i{width:56px;height:56px;border-radius:50%;background:#fff}
+.cam .corner{position:absolute;inset:16px;border-radius:18px;pointer-events:none;z-index:3;background:linear-gradient(#fff,#fff) 0 0/34px 3px no-repeat,linear-gradient(#fff,#fff) 0 0/3px 34px no-repeat,linear-gradient(#fff,#fff) 100% 0/34px 3px no-repeat,linear-gradient(#fff,#fff) 100% 0/3px 34px no-repeat,linear-gradient(#fff,#fff) 0 100%/34px 3px no-repeat,linear-gradient(#fff,#fff) 0 100%/3px 34px no-repeat,linear-gradient(#fff,#fff) 100% 100%/34px 3px no-repeat,linear-gradient(#fff,#fff) 100% 100%/3px 34px no-repeat}
+.scan{position:absolute;left:16px;right:16px;height:3px;top:16px;background:linear-gradient(90deg,transparent,#5cf2b0,transparent);box-shadow:0 0 20px #5cf2b0;z-index:4;display:none;animation:scan 1.4s ease-in-out infinite alternate}.scanning .scan{display:block}@keyframes scan{to{top:calc(100% - 19px)}}
+.scanning::after{content:"";position:absolute;inset:0;background:#0e6b4a33;z-index:2}
+.items{margin:8px 0}.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.it:first-child{border:0}
+.it .nm b{display:block;font-size:16px}.it .nm span{font-size:13.5px;color:var(--mut)}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.step button{min-height:38px;width:38px;padding:0;background:#fff;color:var(--g);font-size:20px;border-radius:0}.step span{min-width:36px;text-align:center;font-weight:700;font-size:15px}
+.it .x{min-height:38px;width:38px;padding:0;background:#fff;color:var(--mut);font-size:18px}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.tot div{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center}.tot b{display:block;font-size:19px}.tot span{font-size:12.5px;color:var(--mut)}
+.react{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+@media(max-width:420px){.tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-snap">
-<h1>Snap your thali</h1>
-<div class="card">
-<div class="chips" id="types"></div>
-<label class="finder" id="finder"><input class="hide" type="file" accept="image/*" capture="environment" id="cam">
-<div class="cta" id="finderIn"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="url(#none)" stroke="#ffb020" stroke-width="4"/><circle cx="48" cy="48" r="34" fill="#ffb020"/><path d="M30 40h8l4-6h12l4 6h8v24H30z" fill="#2a1500"/><circle cx="48" cy="51" r="7" fill="#ffb020"/></svg>
-<p style="margin-top:10px"><b style="font:800 22px 'Baloo 2'">Tap to take a photo</b><br><span class="mut small">Keep the whole plate in the frame</span></p></div>
-<div class="scan"></div></label>
-<label class="btn ghost" style="width:100%;margin-top:12px">Choose from gallery<input class="hide" type="file" accept="image/*" id="gal"></label>
-<label class="f" style="margin-top:14px"><span>Tell Sakhi more <span class="mut small">(optional)</span></span><textarea id="note" placeholder="2 rotis, dal, less oil, chai with 1 spoon sugar"></textarea></label>
-<label class="f"><span>When</span><input type="datetime-local" id="when"></label>
-<button id="analyze" style="width:100%">Check my plate</button>
-<p class="small mut" style="margin-top:8px">No photo? Just type what you ate and tap Check my plate.</p>
-</div>
-<div id="result"></div>
+  <h1 data-t="snapT"></h1>
+  <div class="chips" id="types"></div>
+  <label class="cam" id="cam"><input class="hide" type="file" accept="image/*" capture="environment" id="camIn">
+    <div class="cta" id="camCta"><div class="shutter"><i></i></div><b data-t="tapPhoto"></b><p class="small" style="opacity:.8;margin:4px 16px 0" data-t="keepPlate"></p></div><div class="corner"></div><div class="scan"></div></label>
+  <div class="row" style="margin:12px 0"><label class="btn ghost"><span data-t="gallery"></span><input class="hide" type="file" accept="image/*" id="galIn"></label></div>
+  <label class="f"><span data-t="tellMore"></span><textarea id="note" data-ph="noteP"></textarea></label>
+  <label class="f"><span data-t="when"></span><input type="datetime-local" id="when"></label>
+  <button id="analyze" style="width:100%" data-t="check"></button>
+  <p class="small mut" style="margin-top:8px;text-align:center" data-t="noPhotoHint"></p>
+  <div id="result" style="margin-top:14px"></div>
 </section>
-<!-- TALK TO SAKHI -->
+
+<!-- TALK -->
 <style>
-.stage{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;margin-bottom:10px}
-.stage .sk{width:min(250px,62vw)}.stage .state{font:700 18px "Baloo 2";color:var(--mari);min-height:26px}
-#msgs{display:flex;flex-direction:column;gap:12px;margin:10px 0 14px}
-.msg{padding:12px 18px;border-radius:22px;max-width:90%;font-size:18px}.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--mari),var(--saff));color:#2a1500;border-bottom-right-radius:6px}.msg.model{align-self:flex-start;background:var(--ink);color:#21160b;border-bottom-left-radius:6px}
-.msg .re{background:none;box-shadow:none;color:#a0521c;min-height:36px;padding:0;font-size:15px}
-.sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}.sugg button{background:var(--glass2);color:var(--ink);box-shadow:none;border:1px solid var(--line);font:500 16px Mukta;min-height:46px}
-.mic{width:96px;height:96px;border-radius:50%;padding:0;margin:4px auto 10px;display:flex}.mic svg{width:40px;height:40px}
-.listening .mic{background:linear-gradient(135deg,#7dffb9,var(--leaf));animation:pulse 1.2s infinite}
-.composer{display:flex;gap:10px;align-items:flex-end;position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));padding:8px 0}.composer textarea{min-height:56px;height:56px;resize:none}.composer>*{flex:none}.composer textarea{flex:1}
-.att{width:56px;padding:0;background:var(--glass2);box-shadow:none;border:1px solid var(--line)}.att svg{width:26px;height:26px}
+.stage{text-align:center;padding:6px 0 4px}.stage .ring-st{width:min(200px,52vw);margin:0 auto}.stage .st{font-weight:600;color:var(--g);min-height:24px;margin:12px 0 6px}
+.mic{width:88px;height:88px;border-radius:50%;padding:0;margin:4px auto 8px;display:flex;box-shadow:0 12px 26px -10px var(--g)}.mic svg{width:36px;height:36px}
+.listening .mic{background:var(--r);box-shadow:0 12px 26px -10px var(--r)}
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:28px;margin-bottom:6px}.wave i{width:5px;border-radius:3px;background:var(--g2);height:4px;transition:height .08s}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.sugg button{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:500;font-size:15px;min-height:44px;padding:8px 14px;line-height:1.25}
+#msgs{display:flex;flex-direction:column;gap:10px;margin:10px 0 12px}
+.msg{padding:12px 16px;border-radius:20px;max-width:88%;font-size:17px;line-height:1.45}.msg.user{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:6px}.msg.model{align-self:flex-start;background:#fff;box-shadow:var(--sh);border-bottom-left-radius:6px}
+.msg .re{background:none;color:var(--g);min-height:34px;padding:0;font-size:14px}.msg .tag{font-size:12.5px;opacity:.8;display:block;margin-bottom:2px}
+.composer{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0}.composer textarea{min-height:52px;height:52px;flex:1}.composer>.btn,.composer>button{flex:none}
+.att{width:52px;padding:0}
 </style>
 <section class="view" id="v-talk">
-<div class="stage" id="stage"><div class="sk" id="skTalk"></div><p class="state" id="stateTxt">Tap the mic and speak, Maa</p>
-<button class="mic" id="mic" aria-label="Speak to Sakhi"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1500" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
-<div class="sugg" id="sugg"></div>
-<div id="msgs"></div>
-<p class="small mut" id="attName" style="margin:0"></p>
-<div class="composer">
-<label class="btn att" aria-label="Attach photo of medicine or report"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2e7" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input class="hide" type="file" accept="image/*" id="askImg"></label>
-<textarea id="q" placeholder="Or type here…"></textarea><button id="send" style="padding:0 18px">Send</button>
-</div>
-<div class="row" style="justify-content:space-between"><button class="link" id="voiceTog" style="flex:none"></button><button class="link" id="clearChat" style="flex:none">Start fresh</button></div>
+  <div class="stage"><div class="ring-st"><div class="sk"></div></div><p class="st" id="stTxt"></p><div class="wave" id="wave"></div>
+    <button class="mic" id="mic" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+  <div class="sugg" id="sugg"></div>
+  <div id="msgs"></div>
+  <p class="small mut" id="attName" style="margin:0"></p>
+  <div class="composer"><label class="btn ghost att" aria-label="Attach photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input class="hide" type="file" accept="image/*" id="askImg"></label><textarea id="q" data-ph="typeHere"></textarea><button id="send" data-t="send"></button></div>
+  <div class="row" style="justify-content:space-between"><button class="link" id="voiceTog" style="flex:none"></button><button class="link" id="clearChat" style="flex:none" data-t="fresh"></button></div>
 </section>
-<!-- ME -->
+
+<!-- PROFILE -->
 <style>
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats div{background:#00000030;border-radius:16px;padding:12px}.stats b{display:block;font:800 24px "Baloo 2";color:var(--mari)}.stats span{font-size:14px;color:var(--mut)}
-.conds{display:flex;flex-wrap:wrap;gap:8px}.conds label{display:flex;align-items:center;gap:8px;background:#00000030;border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-height:50px;cursor:pointer}.conds input{width:22px;height:22px;min-height:0;accent-color:var(--mari)}
-.medrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:8px;margin-bottom:8px}.medrow button{min-height:56px;padding:0;background:var(--glass2);color:var(--chili);box-shadow:none}
-#wchart svg{width:100%;height:150px;display:block}
-@media(max-width:440px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acct{display:flex;gap:12px;align-items:center}.acct img,.acct .ph{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--gs);flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats div{background:var(--bg);border-radius:14px;padding:10px}.stats b{display:block;font-size:21px;color:var(--g)}.stats span{font-size:12.5px;color:var(--mut)}
+.conds{display:flex;flex-wrap:wrap;gap:8px}.conds button{background:#fff;color:var(--ink);border:1.5px solid var(--line);min-height:44px;padding:0 14px;font-weight:500;font-size:15px}.conds button[aria-pressed=true]{background:var(--gs);border-color:var(--g2);color:var(--g)}
+.medrow{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;margin-bottom:8px}.medrow button{min-height:52px;padding:0;background:#fff;color:var(--r);border:1.5px solid var(--line)}
+#wchart svg{width:100%;height:140px;display:block}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-me">
-<h1 id="meTitle">Maa's profile</h1>
-<div class="card" id="statCard"></div>
-<form class="card" id="pf">
-<h2>About Maa</h2>
-<div class="row"><label class="f"><span>Sakhi calls her</span><input id="p-name"></label><label class="f"><span>Language</span><select id="p-lang"></select></label></div>
-<div class="row"><label class="f"><span>Age</span><input id="p-age" type="number" inputmode="numeric"></label><label class="f"><span>Sex</span><select id="p-sex"><option value="female">Female</option><option value="male">Male</option></select></label></div>
-<div class="row"><label class="f"><span>Height (cm)</span><input id="p-height" type="number" inputmode="decimal"></label><label class="f"><span>Weight (kg)</span><input id="p-weight" type="number" inputmode="decimal" step="0.1"></label></div>
-<div class="row"><label class="f"><span>Daily activity</span><select id="p-activity"><option value="sedentary">Mostly sitting</option><option value="light">Light: housework, short walks</option><option value="moderate">30–45 min walk daily</option><option value="active">Very active</option></select></label>
-<label class="f"><span>Food habit</span><select id="p-diet"><option>vegetarian</option><option>eggetarian</option><option>non-vegetarian</option><option>vegan</option><option>Jain</option></select></label></div>
-<label class="f"><span>Usual food (helps Sakhi recognise her meals)</span><input id="p-cuisine" placeholder="Bengali home food, rice twice a day, chai with sugar"></label>
-<div class="f"><span style="display:block;margin-bottom:6px">Health concerns</span><div class="conds" id="conds"></div><input id="p-other" placeholder="Anything else" style="margin-top:8px"></div>
-<button type="submit" style="width:100%">Save</button>
-</form>
-<div class="card"><h2>Medicines and times</h2><p class="small mut">Sakhi reminds Maa on the home screen when it's time.</p><div id="medEdit"></div><button class="ghost" id="addMed" type="button">Add medicine</button> <button id="saveMeds" type="button">Save medicines</button></div>
-<div class="card"><h2>Weight journey</h2><div id="wchart"></div></div>
-<div class="card">
-<h2>Settings</h2>
-<label class="f"><span>Google Gemini API key</span><input id="s-key" type="password" autocomplete="off" placeholder="AIza…"></label>
-<p class="small mut">Free key: <a style="color:var(--mari)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Stored only on this phone.</p>
-<label class="f"><span>AI model</span><select id="s-model"><option value="gemini-3.8-flash">Gemini 3.8 Flash (recommended)</option><option value="gemini-4-argon">Gemini 4 Argon (smartest, slower)</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (fastest)</option><option value="gemini-flash-latest">Gemini Flash latest</option></select></label>
-<div class="row"><button id="saveKey" type="button">Save</button><button class="ghost" id="testKey" type="button">Test key</button></div>
-<details style="margin-top:16px"><summary style="cursor:pointer;min-height:44px;font-weight:700">Set up Maa's phone with one link</summary>
-<p class="small mut">This makes a link with your key inside. Open it once on Maa's phone and the key is saved there. Don't post this link publicly.</p><button class="ghost" id="mkLink" type="button">Copy setup link</button><p class="small" id="linkOut" style="word-break:break-all;margin-top:8px"></p></details>
-<details style="margin-top:8px"><summary style="cursor:pointer;min-height:44px;font-weight:700">Backup and reset</summary>
-<p class="small mut">Everything is saved only in this browser. Copy a backup now and then.</p>
-<div class="row"><button class="ghost" id="copyBak" type="button">Copy backup</button><button class="warn" id="wipe" type="button">Delete everything</button></div>
-<label class="f" style="margin-top:12px"><span>Restore</span><textarea id="bak" placeholder="Paste backup here"></textarea></label><button class="ghost" id="restore" type="button">Restore</button>
-<p><button class="link" id="redoOnb" type="button">Run the welcome setup again</button></p></details>
-</div>
-<p class="small mut">Sakhi gives general information and photo estimates. She is not a doctor. Check with Maa's doctor before changing any medicine or diet plan.</p>
+  <h1 data-t="profile"></h1>
+  <div class="card"><div class="acct" id="acct"></div></div>
+  <div class="card" id="statCard"></div>
+  <div class="card">
+    <h2 data-t="about"></h2>
+    <label class="f"><span data-t="lang"></span><div class="langs" id="pLangs" style="justify-content:flex-start"></div></label>
+    <div class="row"><label class="f"><span data-t="callHer"></span><input id="p-name"></label><label class="f"><span data-t="age"></span><input id="p-age" type="number" inputmode="numeric"></label></div>
+    <div class="row"><label class="f"><span data-t="height"></span><input id="p-height" type="number" inputmode="decimal"></label><label class="f"><span data-t="weight"></span><input id="p-weight" type="number" inputmode="decimal" step="0.1"></label></div>
+    <div class="row"><label class="f"><span data-t="sex"></span><select id="p-sex"></select></label><label class="f"><span data-t="activity"></span><select id="p-activity"></select></label></div>
+    <label class="f"><span data-t="diet"></span><select id="p-diet"></select></label>
+    <label class="f"><span data-t="usual"></span><input id="p-cuisine" data-ph="foodPh"></label>
+    <div class="f"><span style="display:block;margin-bottom:6px;font-size:15px;color:var(--mut)" data-t="concerns"></span><div class="conds" id="pConds"></div></div>
+    <button id="saveP" style="width:100%" data-t="save"></button>
+  </div>
+  <div class="card"><h2 data-t="medsT"></h2><p class="small mut" data-t="medsS"></p><div id="medEdit"></div><div class="row"><button class="ghost" id="addMed" data-t="addMed"></button><button id="saveMeds" data-t="save"></button></div></div>
+  <div class="card"><h2 data-t="wj"></h2><div id="wchart"></div></div>
+  <div class="card">
+    <h2 data-t="settings"></h2>
+    <label class="f"><span data-t="apiKey"></span><input id="s-key" type="password" autocomplete="off" placeholder="AIza…"></label>
+    <p class="tiny mut">aistudio.google.com/apikey</p>
+    <label class="f"><span data-t="accuracy"></span><select id="s-acc"></select></label>
+    <div class="row"><button id="saveKey" data-t="save"></button><button class="ghost" id="testKey" data-t="test"></button></div>
+  </div>
+  <button class="ghost" id="outBtn" style="width:100%;margin-bottom:12px" data-t="signOut"></button>
+  <p class="tiny mut" data-t="disclaimer"></p>
 </section>
 </main>
-<!-- dock -->
+
+<!-- TAB BAR -->
 <style>
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;background:#062c27e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:6px;z-index:30;box-shadow:0 20px 40px -10px #000c}
-.dock button{background:none;box-shadow:none;color:var(--mut);flex-direction:column;gap:2px;min-height:64px;padding:0;font:600 14px Mukta;border-radius:22px}
-.dock button svg{width:26px;height:26px}.dock button[aria-current=true]{color:var(--ink);background:var(--glass2)}
-.dock .big span{width:62px;height:62px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--mari),var(--saff));box-shadow:0 10px 30px -6px var(--saff);border:4px solid var(--night)}
-.dock .big span svg{width:30px;height:30px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#ffffffee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 6px calc(4px + env(safe-area-inset-bottom))}.tabs.on{display:grid}
+.tabs button{background:none;color:var(--mut);flex-direction:column;gap:3px;min-height:62px;padding:0;font-size:12.5px;font-weight:600;border-radius:14px}.tabs svg{width:25px;height:25px}.tabs button[aria-current=true]{color:var(--g)}
+.tabs .cam1 span.c{width:54px;height:54px;border-radius:18px;background:var(--g);color:#fff;display:grid;place-items:center;margin-top:-18px;box-shadow:0 10px 20px -8px var(--g)}
 </style>
-<nav class="dock" aria-label="Sections">
-<button data-v="home" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Home</button>
-<button data-v="snap" class="big"><span><svg viewBox="0 0 24 24" fill="none" stroke="#2a1500" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Meal</button>
-<button data-v="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="3" stroke-linecap="round"/></svg>Sakhi</button>
-<button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</button>
+<nav class="tabs" id="tabs">
+  <button data-v="home" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home"></span></button>
+  <button data-v="snap" class="cam1"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span data-t="meal"></span></button>
+  <button data-v="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="sakhi"></span></button>
+  <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-t="profile"></span></button>
 </nav>
-<!-- onboarding -->
-<style>
-.onb{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 0,#0b5446,var(--night) 70%);overflow-y:auto;display:none;padding:calc(20px + env(safe-area-inset-top)) 18px 30px}
-.onb.on{display:block}.onb .in{max-width:520px;margin:0 auto}
-.onb .sk{width:150px;margin:0 auto 6px}.onb .bubble{margin-bottom:18px;font-size:20px}
-.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--mari);width:22px;border-radius:6px}
-.bigchoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bigchoice button{background:var(--glass2);color:var(--ink);box-shadow:none;border:1px solid var(--line);min-height:58px;font:600 18px Mukta}.bigchoice button[aria-pressed=true]{background:linear-gradient(135deg,var(--mari),var(--saff));color:#2a1500}
-</style>
-<div class="onb" id="onb"><div class="in"><div class="sk" id="skOnb"></div><div class="dots" id="dots"></div><div class="bubble" id="onbQ"></div><div id="onbBody"></div>
-<div class="row" style="margin-top:18px"><button class="ghost" id="onbBack" type="button">Back</button><button id="onbNext" type="button">Next</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script>
-{
+
+<script type="module">
+/* ===== config ===== */
+const FB={apiKey:"AIzaSyDMohZvYFLrIk6lxpBg0O3OeIfLkEZU-UI",authDomain:"maa-sehat.firebaseapp.com",projectId:"maa-sehat",storageBucket:"maa-sehat.firebasestorage.app",messagingSenderId:"1085270602605",appId:"1:1085270602605:web:3c9b397926011a55e9e064"};
+const FBV='10.12.2',API='https://generativelanguage.googleapis.com/v1beta';
+const M_FAST='gemini-3.8-flash',M_BEST='gemini-4-argon',M_TTS='gemini-3.8-flash-tts';
+
+/* ===== helpers ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3800)};
-const LS={get(k,d){try{const v=localStorage.getItem('hd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hd_'+k,JSON.stringify(v));return true}catch(e){toast('Phone storage is full. Delete some old meals.');return false}}};
 const dayOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dayOf(new Date());
-const hm=d=>new Date(d).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-const LANGS={'English':'en-IN','Hinglish':'en-IN','Hindi':'hi-IN','Bengali':'bn-IN','Marathi':'mr-IN','Gujarati':'gu-IN','Tamil':'ta-IN','Telugu':'te-IN','Kannada':'kn-IN','Malayalam':'ml-IN','Punjabi':'pa-IN','Odia':'or-IN'};
-const CONDS=['Fatty liver','Poor gut health','Slow metabolism','High sugar / diabetes','High BP','Thyroid','High cholesterol','Acidity / gas','Constipation'];
-const TYPES=['Breakfast','Lunch','Evening snack','Dinner','Chai / drink'];
-/* hash setup link: #key=... */
-if(location.hash.startsWith('#key=')){const k=decodeURIComponent(location.hash.slice(5));const s=Object.assign({},LS.get('settings',{}),{key:k});LS.set('settings',s);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>toast('Key saved on this phone'),600)}
-let profile=Object.assign({name:'Maa',age:'',sex:'female',height:'',weight:'',activity:'light',diet:'vegetarian',cuisine:'',conds:['Fatty liver','Poor gut health','Slow metabolism'],other:'',lang:'Hinglish',onboarded:false},LS.get('profile',{}));
-if(!LANGS[profile.lang])profile.lang=/hinglish/i.test(profile.lang)?'Hinglish':'English';
-let settings=Object.assign({key:'',model:'gemini-3.8-flash',voice:true},LS.get('settings',{}));
-let meals=LS.get('meals',[]),weights=LS.get('weights',[]),chat=LS.get('chat',[]),reviews=LS.get('reviews',{}),water=LS.get('water',{}),meds=LS.get('meds',[]),taken=LS.get('taken',{}),greets=LS.get('greets',{});
-const nm=()=>profile.name||'Maa';
-/* ---------- Sakhi avatars + state ---------- */
-let skN=0;const mountSakhi=el=>{const n=++skN;el.innerHTML=$('#sakhiT').innerHTML.replace(/\b(skn|dup|kur)\b/g,'$1'+n)};
-['skHome','skTalk','skOnb'].forEach(id=>mountSakhi($('#'+id)));
-function setState(s){document.body.classList.remove('listening','thinking','talking');if(s!=='idle')document.body.classList.add(s);
-$('#stateTxt').textContent={idle:'Tap the mic and speak, '+nm(),listening:'Listening…',thinking:'Sakhi is thinking…',talking:'Sakhi is speaking…'}[s]}
-/* ---------- voice ---------- */
-const clean=t=>String(t).replace(/[*#_`>|]/g,'').replace(/\[(.*?)\]\(.*?\)/g,'$1');
-let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
-function speak(text){if(!settings.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel()}catch(e){return}
-const code=LANGS[profile.lang]||'en-IN',v=voices.find(v=>v.lang.replace('_','-')===code)||voices.find(v=>v.lang.startsWith(code.slice(0,2)))||voices.find(v=>/en.IN/.test(v.lang));
-const parts=clean(text).split(/(?<=[.!?।])\s+/).filter(Boolean);
-parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=code;if(v)u.voice=v;u.rate=.96;u.pitch=1.08;
-if(i===0)u.onstart=()=>setState('talking');if(i===parts.length-1){u.onend=()=>setState('idle')}u.onerror=()=>setState('idle');speechSynthesis.speak(u)})}
-const stopSpeak=()=>{try{speechSynthesis.cancel()}catch(e){}setState('idle')};
-/* ---------- targets ---------- */
-function targets(){const w=+profile.weight,h=+profile.height,a=+profile.age;if(!w||!h||!a)return null;
-const m=h/100,bmi=w/(m*m),bmr=10*w+6.25*h-5*a+(profile.sex==='male'?5:-161);
-const tdee=bmr*({sedentary:1.2,light:1.375,moderate:1.55,active:1.725}[profile.activity]||1.375),lose=bmi>=23;
-const kcal=Math.round((lose?Math.max(tdee-400,profile.sex==='male'?1500:1200):tdee)/10)*10,refW=Math.min(w,22.9*m*m);
-return{bmi,kcal,lose,goalW:Math.round(22.9*m*m),protein:Math.max(50,Math.round(1.1*refW)),fiber:30,carbs:Math.round(kcal*.45/4),fat:Math.round(kcal*.28/9),satfat:Math.round(kcal*.07/9),sugar:25,sodium:2000,glasses:Math.max(8,Math.min(12,Math.round(w*35/250)))}}
-const DEF={kcal:1500,protein:55,fiber:30,carbs:170,fat:45,satfat:12,sugar:25,sodium:2000,glasses:8};
-const T=()=>targets()||DEF;
-const bmiLabel=b=>b<18.5?'Underweight':b<23?'Healthy':b<25?'Overweight':'Obese';
-function totals(day){const t={kcal:0,protein:0,carbs:0,fiber:0,fat:0,satfat:0,sugar:0,sodium:0};meals.filter(x=>x.day===day).forEach(x=>{for(const k in t)t[k]+=+(x.a?.[k])||0});return t}
-const BOWLS=[['protein','Protein','g','reach','#ff8a3d'],['fiber','Fibre','g','reach','#35e08f'],['carbs','Carbs','g','aim','#ffc23d'],['fat','Fat','g','aim','#5ad1ff'],['sugar','Sugar','g','limit','#ff6fb1'],['sodium','Salt','mg','limit','#e9e4d4']];
-/* ---------- context for AI ---------- */
-function weekSummary(){const out=[];for(let i=6;i>=1;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dayOf(d),t=totals(k),n=meals.filter(m=>m.day===k).length;if(n)out.push(`${k}: ${n} meals, ${Math.round(t.kcal)} kcal, protein ${Math.round(t.protein)} g, fibre ${Math.round(t.fiber)} g, sugar ${Math.round(t.sugar)} g, water ${water[k]||0} glasses`)}return out.join('\n')||'No earlier days logged.'}
-function ctx(){const t=targets(),c=profile.conds.concat(profile.other?[profile.other]:[]),tm=meals.filter(m=>m.day===today()).sort((a,b)=>a.ts-b.ts),tt=totals(today());
-return `ABOUT HER: called "${nm()}", ${profile.age||'?'} years, ${profile.sex}, ${profile.height||'?'} cm, ${profile.weight||'?'} kg${t?`, BMI ${t.bmi.toFixed(1)} (${bmiLabel(t.bmi)}, Asian cut-offs)`:''}. India. Activity: ${profile.activity}. Food habit: ${profile.diet}. Usual food: ${profile.cuisine||'Indian home food'}. Health concerns: ${c.join(', ')||'none'}.
-MEDICINES: ${meds.map(m=>`${m.name} at ${m.time}${(taken[today()]||[]).includes(m.id)?' (taken today)':''}`).join('; ')||'none listed'}.
-WEIGHT LOG: ${weights.slice(-6).map(w=>w.day+' '+w.kg+'kg').join(', ')||'none'}.
-TARGETS: ${t?`${t.kcal} kcal, protein ${t.protein} g, fibre ${t.fiber} g, sat fat < ${t.satfat} g, sugar < 25 g, sodium < 2000 mg, ${t.glasses} glasses water`:'not set'}.
-TODAY (${new Date().toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}): ${tm.map(m=>`${m.type} ${hm(m.ts)}: ${m.a?.dish||m.note}`).join('; ')||'nothing logged yet'}. Totals: ${Math.round(tt.kcal)} kcal, protein ${Math.round(tt.protein)} g, fibre ${Math.round(tt.fiber)} g, sugar ${Math.round(tt.sugar)} g, sodium ${Math.round(tt.sodium)} mg. Water ${water[today()]||0} glasses.
-PAST DAYS:\n${weekSummary()}
-LANGUAGE: always reply in ${profile.lang==='Hinglish'?'Hinglish (Hindi written in English letters, mixed naturally with English)':profile.lang}.`}
-const PERSONA=()=>`You are Sakhi, a warm, cheerful companion who lives inside ${nm()}'s health app, like a loving daughter who knows nutrition. Always call her "${nm()}". Talk like a real person: short sentences, gentle, encouraging, a little playful, never scolding or scary. Use what you know about her day and past days to make every answer personal.
-Nutrition knowledge: for fatty liver (MASLD) limit added sugar, sweets, sugary chai, juice, maida, fried snacks, ghee/butter/vanaspati, processed meat, alcohol; favour vegetables, dal and legumes, millets and whole grains, curd and buttermilk, nuts and seeds, whole fruit in moderation, lean protein, black coffee is fine. Gut: fibre variety, fermented foods, enough water, regular meal times. Metabolism: protein every meal, low-GI carbs, a 10-minute walk after meals, sleep. You are not a doctor.`;
-/* ---------- Gemini ---------- */
-async function gemini(parts,{system,json,history}={}){
-if(!settings.key){go('me');setTimeout(()=>$('#s-key').focus(),300);throw new Error('First add the Google API key in Profile → Settings.')}
-const body={contents:(history||[]).concat([{role:'user',parts}])};if(system)body.systemInstruction={parts:[{text:system}]};if(json)body.generationConfig={responseMimeType:'application/json'};
-let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(settings.model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':settings.key},body:JSON.stringify(body)})}
-catch(e){throw new Error('No internet right now. Please check and try again.')}
-const d=await r.json().catch(()=>({}));
-if(!r.ok){const m=d.error?.message||r.statusText;if(/api key/i.test(m)||r.status===403)throw new Error('The API key is not working. Check Profile → Settings.');if(r.status===404)throw new Error('Model "'+settings.model+'" not found. Pick another in Settings.');if(r.status===429)throw new Error('Too many requests. Please wait a minute.');throw new Error(m||'Something went wrong. Try again.')}
-const c=d.candidates?.[0],t=(c?.content?.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join('');
-if(!t)throw new Error(c?.finishReason==='SAFETY'?'Sakhi could not answer that. Try asking differently.':'Empty answer. Try again.');return t}
-const parseJSON=t=>{try{return JSON.parse(t)}catch(e){const m=t.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('Could not read the answer. Try again.')}};
-function md(t){const out=[];let ul=false;esc(t).split('\n').forEach(l=>{l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.*)$/,'<b>$1</b>');const b=l.match(/^\s*[-*•]\s+(.*)/);
-if(b){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+b[1]+'</li>')}else{if(ul){out.push('</ul>');ul=false}if(l.trim())out.push('<p>'+l+'</p>')}});if(ul)out.push('</ul>');return out.join('')}
-/* ---------- images ---------- */
-const loadImg=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Could not open that photo.'));i.src=URL.createObjectURL(f)});
-function shrink(img,max,q){const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
-const b64=u=>u.split(',')[1],safeImg=u=>typeof u==='string'&&u.startsWith('data:image/')?u:'';
-/* ---------- nav ---------- */
-function go(v){$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.dock button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
-if(v!=='talk')stopSpeak();if(v==='home')renderHome();if(v==='snap')resetSnap(false);if(v==='talk')renderChat();if(v==='me')fillMe()}
-$$('.dock button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
-/* ---------- thali ---------- */
-function wavePath(){let d='M-110 0';for(let i=0;i<8;i++)d+=' q8.5 -7 17 0 t17 0';return d+' V90 H-110Z'}
-function renderThali(){const t=T(),tot=totals(today()),cx=180,cy=180;
-let s=`<svg viewBox="0 0 360 360" role="img" aria-label="Today's nutrition shown as a thali"><defs>
-<radialGradient id="pl" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f4f7f8"/><stop offset=".55" stop-color="#b9c4c8"/><stop offset="1" stop-color="#6f7c81"/></radialGradient>
-<radialGradient id="pi" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#d9e0e2"/><stop offset="1" stop-color="#8f9ca1"/></radialGradient>
-<radialGradient id="kt" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7d8a8f"/></radialGradient>
-<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter></defs>
-<circle cx="${cx}" cy="${cy}" r="174" fill="url(#pl)" filter="url(#sh)"/><circle cx="${cx}" cy="${cy}" r="154" fill="url(#pi)"/>
-<path d="M60 120A140 140 0 0 1 150 44" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55" fill="none"/>`;
-BOWLS.forEach(([k,l,u,kind,col],i)=>{const ang=(-90+i*60)*Math.PI/180,x=cx+100*Math.cos(ang),y=cy+100*Math.sin(ang),g=t[k],v=tot[k],p=Math.min(1,v/g),over=kind==='limit'&&v>g;
-s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="41" fill="url(#kt)" filter="url(#sh)"/><circle r="34" fill="#16302c"/>
-<clipPath id="kc${i}"><circle r="34"/></clipPath><g clip-path="url(#kc${i})"><g class="liq" style="transform:translateY(${(34-68*p).toFixed(1)}px)"><path class="wave" d="${wavePath()}" fill="${over?'#ff5a5f':col}" opacity=".95"/></g></g>
-<circle r="34" fill="none" stroke="#0004" stroke-width="3"/><text y="7" text-anchor="middle" font-size="${u==='mg'?17:20}">${Math.round(v)}${u==='mg'?'':'g'}</text></g>`});
-const kp=Math.min(1,tot.kcal/t.kcal),C=2*Math.PI*46;
-s+=`<circle cx="${cx}" cy="${cy}" r="46" fill="#0d2a26"/><circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="#ffffff22" stroke-width="9"/>
-<circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="${tot.kcal>t.kcal*1.05?'#ff5a5f':'#ffb020'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(kp*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})" opacity="${kp>0?1:0}"/>
-<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="28">${Math.round(tot.kcal)}</text><text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="12" style="stroke:none;fill:#a7c3b8;font-weight:500">of ${t.kcal} kcal</text></svg>`;
-$('#thali').innerHTML=s;
-$('#legend').innerHTML=BOWLS.map(([k,l,u,kind,col])=>{const g=t[k],v=tot[k],over=kind==='limit'&&v>g;return `<div class="${over?'over':''}" style="--c:${col}"><b>${Math.round(v)} / ${g}${u}</b><span>${l}${kind==='limit'?' · limit':kind==='reach'?' · goal':''}</span></div>`}).join('')}
-/* ---------- gauge ---------- */
-function renderGauge(){const tm=meals.filter(m=>m.day===today()&&m.a?.liver),avg=tm.length?tm.reduce((s,m)=>s+(+m.a.liver||0),0)/tm.length:0,p=avg/10,a=Math.PI*(1-p),nx=100+70*Math.cos(a),ny=100-70*Math.sin(a);
-$('#gauge').innerHTML=`<svg class="gauge" viewBox="0 0 200 116" style="width:100%;max-width:260px;display:block;margin:0 auto"><defs><linearGradient id="gg"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#35e08f"/></linearGradient></defs>
-<path d="M20 100A80 80 0 0 1 180 100" stroke="url(#gg)" stroke-width="16" fill="none" stroke-linecap="round"/>
-${tm.length?`<line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#f6f2e7" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="#f6f2e7"/>`:''}
-</svg><p style="text-align:center;margin:4px 0 0;font:800 34px 'Baloo 2';color:var(--mari)">${tm.length?avg.toFixed(1)+'<span style="font-size:18px;color:var(--mut)"> / 10</span>':'–'}</p>`;
-$('#gaugeTxt').textContent=tm.length?(avg>=7?'Your food is liver-friendly today. Shabash!':avg>=4?'Okay today. One more sabzi or dal will help.':'Heavy on the liver today. Keep the next meal light.'):'Add a meal to see how liver-friendly today is.'}
-/* ---------- water ---------- */
-function renderWater(){const g=T().glasses,n=water[today()]||0;$('#waterTxt').textContent=`${n} of ${g} glasses. Tap a glass when you drink.`;
-$('#glasses').innerHTML=[...Array(g)].map((_,i)=>`<button type="button" data-w="${i}" class="${i<n?'full':''}" aria-label="Glass ${i+1}"><svg viewBox="0 0 38 54"><path d="M4 4h30l-4 46H8z" fill="#ffffff14" stroke="#cfe" stroke-width="2"/><clipPath id="gc${i}"><path d="M5 6h28l-4 43H9z"/></clipPath><g clip-path="url(#gc${i})"><rect class="w" x="0" y="14" width="38" height="40" fill="#5ad1ff"/></g></svg></button>`).join('')}
-$('#glasses').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w,n=water[today()]||0;water[today()]=i<n?i:i+1;LS.set('water',water);renderWater();if(water[today()]===T().glasses)toast('All glasses done today. Wonderful, '+nm()+'!')});
-/* ---------- meds ---------- */
-const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const fmtT=t=>{const[h,m]=t.split(':');const d=new Date();d.setHours(+h,+m);return hm(d)};
-function renderMeds(){const tk=taken[today()]||[];$('#medCard').style.display=meds.length?'':'none';
-$('#medList').innerHTML=meds.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(m=>{const d=tk.includes(m.id);return `<div class="med ${d?'done':''}"><span class="t">${esc(fmtT(m.time))}</span><span class="n">${esc(m.name)}</span><button type="button" class="${d?'ghost':'leaf'}" data-take="${esc(m.id)}">${d?'Taken':'Mark taken'}</button></div>`}).join('');
-const due=meds.filter(m=>m.time<=nowHM()&&!tk.includes(m.id));
-$('#alerts').innerHTML=due.map(m=>`<div class="alert"><span><b>${esc(nm())}, time for ${esc(m.name)}</b><br><span class="small mut">${esc(fmtT(m.time))}</span></span><button type="button" class="leaf" data-take="${esc(m.id)}">Taken</button></div>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-take]');if(!b)return;const id=b.dataset.take,tk=taken[today()]||[];taken[today()]=tk.includes(id)?tk.filter(x=>x!==id):tk.concat(id);LS.set('taken',taken);renderMeds()});
-/* ---------- home ---------- */
-const score=n=>n>=7?'':n>=4?'mid':'low';
-function analysisHTML(a){const li=x=>(Array.isArray(x)?x:[]).map(s=>`<li>${esc(s)}</li>`).join('');
-return `<div class="nut">${[['kcal','Calories',''],['protein','Protein','g'],['fiber','Fibre','g'],['carbs','Carbs','g'],['fat','Fat','g'],['satfat','Sat. fat','g'],['sugar','Sugar','g'],['sodium','Salt','mg']].map(([k,l,u])=>`<div><b>${Math.round(+a[k]||0)}${u}</b><span>${l}</span></div>`).join('')}</div>
-${(a.items||[]).length?`<p class="small"><b>On the plate:</b> ${esc((a.items||[]).map(i=>i.name+(i.portion?` (${i.portion})`:'')).join(', '))}</p>`:''}
-${li(a.good)?`<p class="small" style="margin:0;color:var(--leaf)"><b>Good for you</b></p><ul class="small">${li(a.good)}</ul>`:''}
-${li(a.watch)?`<p class="small" style="margin:0;color:#ff8f92"><b>Be careful</b></p><ul class="small">${li(a.watch)}</ul>`:''}
-${a.tip?`<p class="small"><b style="color:var(--mari)">Next time:</b> ${esc(a.tip)}</p>`:''}${a.confidence==='low'?'<p class="small mut">Photo was unclear, so numbers are rough.</p>':''}`}
-function mealRow(m){const a=m.a||{},img=safeImg(m.thumb);return `<div class="meal" data-open="${esc(m.id)}">${img?`<img src="${img}" alt="">`:'<span class="ph"></span>'}<span style="flex:1"><b>${esc(m.type)}</b> <span class="small mut">${esc(hm(m.ts))}</span><br><span class="small">${esc(a.dish||m.note||'Meal')}</span><br><span class="pill ${score(+a.liver)}">Liver ${esc(a.liver??'?')}/10</span> <span class="pill ${score(+a.gut)}">Gut ${esc(a.gut??'?')}/10</span></span><span class="k">${Math.round(+a.kcal||0)}</span></div><div id="d-${esc(m.id)}" hidden>${analysisHTML(a)}${a.sakhi?`<p class="small"><b style="color:var(--mari)">Sakhi:</b> ${esc(a.sakhi)}</p>`:''}<button class="link" data-del="${esc(m.id)}" style="color:#ff8f92">Delete this meal</button></div>`}
-function localGreet(){const h=new Date().getHours(),tm=meals.filter(m=>m.day===today()),w=water[today()]||0,n=nm(),hi=profile.lang==='Hinglish'||profile.lang==='Hindi';
-const hello=h<12?(hi?'Suprabhat':'Good morning'):h<17?(hi?'Namaste':'Good afternoon'):(hi?'Shubh sandhya':'Good evening');
-let msg;if(!tm.length)msg=hi?(h<11?'Nashta kiya? Plate ki photo dikhao, main bataungi kya accha hai.':'Aaj abhi tak kuch log nahi kiya. Agla khana ki photo zaroor lena.'):(h<11?'Had breakfast? Show me your plate and I\'ll tell you what\'s good in it.':'Nothing logged yet today. Snap your next plate for me.');
-else if(w<3&&h>12)msg=hi?`Paani sirf ${w} glass hua hai. Ek glass abhi pi lo na!`:`Only ${w} glasses of water so far. Have one now, please!`;
-else msg=hi?`Aaj ${tm.length} meal log hue. Bahut accha chal raha hai!`:`${tm.length} meal${tm.length>1?'s':''} logged today. You're doing lovely!`;
-return `${hello} ${n}!|${msg}`}
-let greetBusy=false;
-async function aiGreet(){const part=new Date().getHours()<12?'am':new Date().getHours()<17?'pm':'eve',key=today()+part+(meals.filter(m=>m.day===today()).length);
-if(greets.k===key){showGreet(greets.t);return}showGreet(localGreet());if(!settings.key||greetBusy)return;greetBusy=true;
-try{const t=await gemini([{text:ctx()+`\nWrite Sakhi's greeting for ${nm()} right now: first a 2-4 word hello line, then "|", then ONE or TWO short warm sentences that mention something specific from her day or past days (a missing meal, water, a good choice, a medicine, her progress) and a tiny nudge. Plain text, no emojis.`}],{system:PERSONA()});
-greets={k:key,t:t.trim()};LS.set('greets',greets);showGreet(greets.t)}catch(e){}greetBusy=false}
-function showGreet(t){const[a,...b]=String(t).split('|');$('#greetTxt').innerHTML=`<b>${esc(a.trim())}</b><br>${esc(b.join(' ').trim()||'')}<span class="hint">Tap me to talk</span>`;$('#greetTxt').dataset.say=a+'. '+b.join(' ')}
-$('#greet').addEventListener('click',()=>{speak($('#greetTxt').dataset.say||'');setTimeout(()=>go('talk'),settings.voice?2500:0)});
-function renderHome(){const d=new Date();$('#dateLine').textContent=d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'short'});$('#brand').textContent=nm()+"'s Sehat";
-renderThali();renderGauge();renderWater();renderMeds();aiGreet();
-const tm=meals.filter(x=>x.day===today()).sort((a,b)=>a.ts-b.ts);
-$('#mealList').innerHTML=tm.length?tm.map(mealRow).join(''):`<p class="mut">No meals yet. Tap the orange camera button below and take a photo of your plate.</p>`;
-$('#review').innerHTML=reviews[today()]?md(reviews[today()]):'';$('#reviewBtn').textContent=reviews[today()]?'Ask again':'Ask Sakhi';
-const t=T(),days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);return x}),vals=days.map(x=>totals(dayOf(x)).kcal),mx=Math.max(t.kcal*1.25,...vals);
-$('#week').innerHTML=days.map((x,i)=>`<div class="${i===6?'td':''}"><span class="small">${vals[i]?Math.round(vals[i]):''}</span><i class="${vals[i]>t.kcal*1.05?'over':''}" style="height:${(vals[i]/mx*82).toFixed(0)}%"></i><span>${x.toLocaleDateString([],{weekday:'short'}).slice(0,3)}</span></div>`).join('')}
-document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const el=$('#d-'+CSS.escape(o.dataset.open));if(el)el.hidden=!el.hidden}
-const del=e.target.closest('[data-del]');if(del&&confirm('Delete this meal?')){meals=meals.filter(m=>m.id!==del.dataset.del);LS.set('meals',meals);delete reviews[today()];LS.set('reviews',reviews);renderHome()}});
-$('#reviewBtn').addEventListener('click',async()=>{const b=$('#reviewBtn');b.disabled=true;b.textContent='Sakhi is looking…';
-try{const txt=await gemini([{text:ctx()+`\nGive ${nm()} a short day check (under 130 words): one warm line on how her day is going, then 3-4 bullets on what is missing or too much (protein, fibre, vegetables, fermented food, water, sugar, salt), then 2 specific dishes from her usual food for the next meal that fill the gaps and suit fatty liver and gut health. Use "- " for bullets.`}],{system:PERSONA()});
-reviews[today()]=txt;LS.set('reviews',reviews);$('#review').innerHTML=md(txt);speak(txt.split('\n')[0])}catch(e){toast(e.message)}b.disabled=false;b.textContent='Ask again'});
-/* ---------- snap ---------- */
-let pickType='',photo=null;const finderDefault=$('#finderIn').innerHTML;
-const guessType=()=>{const h=new Date().getHours();return h<11?'Breakfast':h<15?'Lunch':h<19?'Evening snack':'Dinner'};
-function resetSnap(full){if(full||!pickType)pickType=guessType();if(full){photo=null;$('#note').value='';$('#result').innerHTML='';$('#finderIn').innerHTML=finderDefault;$('#finderIn').className='cta'}
-const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());if(full||!$('#when').value)$('#when').value=n.toISOString().slice(0,16);
-$('#types').innerHTML=TYPES.map(t=>`<button type="button" aria-pressed="${t===pickType}">${t}</button>`).join('')}
-$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pickType=b.textContent;resetSnap(false)});
-async function onPhoto(f){if(!f)return;try{const img=await loadImg(f);photo={big:shrink(img,1024,.82),thumb:shrink(img,240,.7)};$('#finderIn').className='';$('#finderIn').innerHTML=`<img src="${photo.big}" alt="Your plate">`;$('#result').innerHTML=''}catch(e){toast(e.message)}}
-$('#cam').addEventListener('change',e=>{onPhoto(e.target.files[0]);e.target.value=''});$('#gal').addEventListener('change',e=>{onPhoto(e.target.files[0]);e.target.value=''});
-$('#analyze').addEventListener('click',async()=>{const note=$('#note').value.trim();if(!photo&&!note){toast('Take a photo or type what you ate.');return}
-const b=$('#analyze');b.disabled=true;b.textContent='Sakhi is reading your plate…';$('#finder').classList.add('scanning');
-const prompt=ctx()+`\nMEAL TO CHECK: ${pickType}.${note?` Notes from her: "${note}".`:''}\n${photo?'Look closely at the photo. Identify every dish (expect '+(profile.cuisine||'Indian home food')+'), estimate home portions (katori, roti count, cups, spoons of oil/ghee).':'No photo; use the notes.'}\nReturn ONLY JSON:\n{"not_food":false,"dish":"short meal name","items":[{"name":"","portion":""}],"kcal":0,"protein":0,"carbs":0,"fiber":0,"fat":0,"satfat":0,"sugar":0,"sodium":0,"liver":1,"gut":1,"good":["max 3 short points"],"watch":["max 3 short points"],"tip":"one easy change or add-on next time","sakhi":"1-2 warm spoken sentences from Sakhi to ${nm()} about this meal, personal to her day so far","confidence":"low|medium|high"}\nGrams; sodium in mg. liver and gut are 1-10 friendliness scores. Text fields in the reply language. If not food, not_food true.`;
-try{const parts=[{text:prompt}];if(photo)parts.push({inline_data:{mime_type:'image/jpeg',data:b64(photo.big)}});
-const a=parseJSON(await gemini(parts,{system:PERSONA(),json:true}));
-if(a.not_food){$('#result').innerHTML=`<div class="card"><p>Hmm ${esc(nm())}, this doesn't look like food. Take a photo of your plate please!</p></div>`;return}
-const when=new Date($('#when').value||Date.now()),m={id:String(Date.now()),ts:+when,day:dayOf(when),type:pickType,note,thumb:photo?.thumb||'',a};
-$('#result').innerHTML=`<div class="card"><div class="react"><div class="sk" id="skReact"></div><div class="bubble">${esc(a.sakhi||'Let me see…')}</div></div>
-<h2>${esc(a.dish||'Your meal')}</h2><p><span class="pill ${score(+a.liver)}">Liver friendly ${esc(a.liver)}/10</span> <span class="pill ${score(+a.gut)}">Gut friendly ${esc(a.gut)}/10</span></p>${analysisHTML(a)}
-<div class="row"><button id="saveMeal">Save to my diary</button><button class="ghost" id="redo">Check again</button></div></div>`;
-mountSakhi($('#skReact'));speak(a.sakhi||'');
-$('#saveMeal').onclick=()=>{meals.push(m);if(!LS.set('meals',meals)){meals.pop();return}delete reviews[m.day];LS.set('reviews',reviews);toast('Saved to your diary');resetSnap(true);go('home')};
-$('#redo').onclick=()=>$('#analyze').click();$('#result').scrollIntoView({behavior:'smooth'})
-}catch(e){toast(e.message)}finally{b.disabled=false;b.textContent='Check my plate';$('#finder').classList.remove('scanning')}});
-/* ---------- talk ---------- */
-const SUGG=['How was my week?','Is rice okay for my liver?','My stomach feels heavy, what should I eat?','Explain my medicine (send a photo of the strip)','What should I eat for dinner tonight?'];
-let askPhoto=null,rec=null;
-const CHAT_SYS=()=>PERSONA()+`\n${ctx()}\nYour replies are read aloud: no markdown symbols, no emojis, no tables; short lines. Under 90 words unless she asks for detail.
-Medicines: explain what it is usually for, how it works in simple words, when to take it with food, common side effects, liver cautions and clashes with her other medicines. Never tell her to start, stop or change a dose; say to ask her doctor. If a photo is attached, read it carefully (medicine strip, label, lab report) and explain gently.
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== languages (fixed: English, Hindi, Telugu) ===== */
+const LANG={en:{i:0,name:'English',code:'en-IN',ai:'simple, warm English'},hi:{i:1,name:'हिन्दी',code:'hi-IN',ai:'Hindi in Devanagari script, simple everyday words'},te:{i:2,name:'తెలుగు',code:'te-IN',ai:'Telugu in Telugu script, simple everyday words'}};
+const S={
+home:['Home','होम','హోమ్'],meal:['Meal','खाना','భోజనం'],sakhi:['Sakhi','सखी','సఖి'],profile:['Profile','प्रोफ़ाइल','ప్రొఫైల్'],
+gm:['Good morning','सुप्रभात','శుభోదయం'],ga:['Good afternoon','नमस्ते','శుభ మధ్యాహ్నం'],ge:['Good evening','शुभ संध्या','శుభ సాయంత్రం'],
+siTitle:['Your health, looked after every day','आपकी सेहत, हर दिन आपके साथ','మీ ఆరోగ్యం, ప్రతి రోజు తోడుగా'],
+siSub:['Sign in once with Google. Your details, meals and medicines stay saved on any phone.','Google से एक बार साइन इन करें। आपकी जानकारी, खाना और दवाइयाँ हर फ़ोन पर सेव रहेंगी।','Googleతో ఒక్కసారి సైన్ ఇన్ చేయండి. మీ వివరాలు, భోజనం, మందులు ఏ ఫోన్‌లోనైనా సేవ్ అవుతాయి.'],
+siBtn:['Continue with Google','Google से जारी रखें','Googleతో కొనసాగించండి'],
+siLocal:['Use without signing in (this phone only)','बिना साइन इन (सिर्फ़ इस फ़ोन पर)','సైన్ ఇన్ లేకుండా (ఈ ఫోన్‌లో మాత్రమే)'],
+siWv:['Google sign-in does not work inside WhatsApp. Tap ⋮ at the top and choose "Open in Chrome".','WhatsApp के अंदर Google साइन-इन नहीं चलता। ऊपर ⋮ दबाकर "Chrome में खोलें" चुनें।','WhatsApp లోపల Google సైన్-ఇన్ పనిచేయదు. పైన ⋮ నొక్కి "Chromeలో తెరవండి" ఎంచుకోండి.'],
+fPhoto:['Photo to nutrition','फ़ोटो से पोषण','ఫోటోతో పోషకాలు'],fTalk:['Talks in your language','आपकी भाषा में बात','మీ భాషలో మాటలు'],fMeds:['Medicine reminders','दवा की याद','మందుల గుర్తు'],
+loading:['Loading…','लोड हो रहा है…','లోడ్ అవుతోంది…'],
+oLang:['Namaste! I am Sakhi, your health friend. Which language should I speak?','नमस्ते! मैं सखी हूँ, आपकी सेहत की सहेली। मैं किस भाषा में बात करूँ?','నమస్తే! నేను సఖి, మీ ఆరోగ్య స్నేహితురాలిని. నేను ఏ భాషలో మాట్లాడాలి?'],
+oName:['What should I call you?','मैं आपको क्या कहकर बुलाऊँ?','మిమ్మల్ని ఏమని పిలవాలి?'],
+oAge:['How old are you?','आपकी उम्र कितनी है?','మీ వయసు ఎంత?'],
+oHeight:['How tall are you?','आपकी लंबाई कितनी है?','మీ ఎత్తు ఎంత?'],
+oWeight:['Your weight today? It stays between us!','आज आपका वज़न? यह हमारे बीच रहेगा!','ఈరోజు మీ బరువు? ఇది మన మధ్యే ఉంటుంది!'],
+oConds:['What should I help you with? Tap all that apply.','मैं किसमें मदद करूँ? जो भी लागू हो, चुनें।','నేను దేనిలో సహాయం చేయాలి? వర్తించేవన్నీ ఎంచుకోండి.'],
+oAct:['How active are you in a normal day?','आम दिन में आप कितनी सक्रिय रहती हैं?','సాధారణ రోజులో మీరు ఎంత చురుకుగా ఉంటారు?'],
+oFood:['What do you usually eat?','आप आमतौर पर क्या खाती हैं?','మీరు సాధారణంగా ఏమి తింటారు?'],
+oKey:['Last step: the Google AI key lets me see your food. Your son can paste it once, then it is saved forever.','आख़िरी कदम: Google AI key से मैं आपका खाना देख पाऊँगी। आपका बेटा इसे एक बार डाल दे, फिर हमेशा सेव रहेगी।','చివరి దశ: Google AI keyతో నేను మీ భోజనం చూడగలను. మీ అబ్బాయి ఒక్కసారి పెడితే, ఎప్పటికీ సేవ్ అవుతుంది.'],
+next:['Next','आगे','తరువాత'],back:['Back','पीछे','వెనక్కి'],begin:["Let's begin",'शुरू करें','ప్రారంభిద్దాం'],skip:['Skip for now','अभी छोड़ें','ఇప్పుడు వదిలేయండి'],
+feet:['Feet','फ़ीट','అడుగులు'],inches:['Inches','इंच','అంగుళాలు'],yrs:['years','साल','సంవత్సరాలు'],kg:['kg','किलो','కిలో'],
+foodPh:['e.g. rice twice a day, chai with sugar','जैसे: दिन में दो बार चावल, चीनी वाली चाय','ఉదా: రోజుకు రెండుసార్లు అన్నం, చక్కెర టీ'],
+today:['Today','आज','ఈరోజు'],cal:['Calories','कैलोरी','కేలరీలు'],pro:['Protein','प्रोटीन','ప్రోటీన్'],fib:['Fibre','फ़ाइबर','ఫైబర్'],carb:['Carbs','कार्ब्स','కార్బ్స్'],fat:['Fat','फ़ैट','కొవ్వు'],sat:['Saturated fat','सैचुरेटेड फ़ैट','సంతృప్త కొవ్వు'],sug:['Sugar','चीनी','చక్కెర'],salt:['Salt (sodium)','नमक (सोडियम)','ఉప్పు (సోడియం)'],
+of:['of','/','/'],under:['keep under','इससे कम','దీని కంటే తక్కువ'],
+liver:['Liver score','लिवर स्कोर','లివర్ స్కోర్'],liverNone:['Add a meal to see today’s score.','आज का स्कोर देखने के लिए खाना जोड़ें।','ఈరోజు స్కోర్ కోసం భోజనం జోడించండి.'],liverGood:['Liver-friendly day. Well done!','लिवर के लिए अच्छा दिन। शाबाश!','లివర్‌కి మంచి రోజు. శభాష్!'],liverOk:['Okay day. Add a sabzi or dal next.','ठीक दिन। अगली बार सब्ज़ी या दाल लें।','పర్వాలేదు. తర్వాత కూర లేదా పప్పు తీసుకోండి.'],liverBad:['Heavy for the liver. Keep the next meal light.','लिवर पर भारी। अगला खाना हल्का रखें।','లివర్‌కి భారం. తర్వాతి భోజనం తేలికగా.'],
+water:['Water','पानी','నీళ్ళు'],glasses:['glasses','गिलास','గ్లాసులు'],tapGlass:['Tap a drop each time you drink.','हर बार पानी पीने पर एक बूँद दबाएँ।','నీళ్ళు తాగిన ప్రతిసారి ఒక చుక్క నొక్కండి.'],wellDone:['All glasses done today. Wonderful!','आज के सारे गिलास पूरे। बहुत बढ़िया!','ఈరోజు గ్లాసులన్నీ పూర్తి. అద్భుతం!'],
+meds:['Medicines today','आज की दवाइयाँ','ఈరోజు మందులు'],taken:['Taken','ले ली','తీసుకున్నాను'],markTaken:['Mark taken','ले ली','తీసుకున్నాను'],timeFor:['Time for','दवा का समय:','మందు సమయం:'],
+missT:['What’s missing today?','आज क्या कम है?','ఈరోజు ఏమి తక్కువ?'],missS:['Sakhi checks everything you ate and suggests your next meal.','सखी आपका सारा खाना देखकर अगला खाना सुझाएगी।','సఖి మీరు తిన్నదంతా చూసి తర్వాతి భోజనం సూచిస్తుంది.'],askSakhi:['Ask Sakhi','सखी से पूछें','సఖిని అడగండి'],again:['Ask again','फिर पूछें','మళ్ళీ అడగండి'],
+meals:['Meals today','आज का खाना','ఈరోజు భోజనాలు'],noMeals:['No meals yet. Tap the camera button below and take a photo of your plate.','अभी कोई खाना नहीं। नीचे कैमरा बटन दबाकर थाली की फ़ोटो लें।','ఇంకా భోజనం లేదు. కింద కెమెరా బటన్ నొక్కి ప్లేట్ ఫోటో తీయండి.'],
+week:['This week','इस हफ़्ते','ఈ వారం'],weekS:['Calories each day. Yellow means over your target.','हर दिन की कैलोरी। पीला मतलब लक्ष्य से ज़्यादा।','ప్రతి రోజు కేలరీలు. పసుపు అంటే లక్ష్యం కంటే ఎక్కువ.'],talkBtn:['Talk to me','मुझसे बात करें','నాతో మాట్లాడండి'],
+bf:['Breakfast','नाश्ता','అల్పాహారం'],lu:['Lunch','दोपहर का खाना','మధ్యాహ్న భోజనం'],sn:['Snack','शाम का नाश्ता','స్నాక్'],di:['Dinner','रात का खाना','రాత్రి భోజనం'],dr:['Tea / drink','चाय / पेय','టీ / పానీయం'],
+snapT:['Snap your plate','थाली की फ़ोटो लें','ప్లేట్ ఫోటో తీయండి'],tapPhoto:['Tap to take a photo','फ़ोटो लेने के लिए दबाएँ','ఫోటో తీయడానికి నొక్కండి'],keepPlate:['Whole plate in the frame, in good light, from a little above','पूरी थाली फ़्रेम में, अच्छी रोशनी में, थोड़ा ऊपर से','మొత్తం ప్లేట్ ఫ్రేమ్‌లో, మంచి వెలుతురులో, కొంచెం పై నుండి'],
+gallery:['Choose from gallery','गैलरी से चुनें','గ్యాలరీ నుండి ఎంచుకోండి'],tellMore:['Anything to add? (optional)','कुछ और बताना है? (वैकल्पिक)','ఇంకేమైనా చెప్పాలా? (ఐచ్ఛికం)'],noteP:['2 rotis, dal, less oil, chai with 1 spoon sugar','2 रोटी, दाल, कम तेल, 1 चम्मच चीनी वाली चाय','2 చపాతీలు, పప్పు, తక్కువ నూనె, 1 చెంచా చక్కెర టీ'],
+when:['When','कब','ఎప్పుడు'],check:['Check my plate','मेरी थाली जाँचें','నా ప్లేట్ చూడండి'],reading:['Sakhi is reading your plate…','सखी आपकी थाली देख रही है…','సఖి మీ ప్లేట్ చూస్తోంది…'],
+found:['What I found','मुझे क्या दिखा','నాకు కనిపించినవి'],fixHint:['Wrong amount? Use − and +. Wrong item? Remove it.','मात्रा गलत? − और + दबाएँ। चीज़ गलत? हटा दें।','పరిమాణం తప్పా? − / + నొక్కండి. తప్పు పదార్థం? తీసేయండి.'],
+addItem:['Add','जोड़ें','జోడించు'],addPh:['Missed something? e.g. 1 katori curd','कुछ छूट गया? जैसे: 1 कटोरी दही','ఏదైనా మిస్ అయిందా? ఉదా: 1 కప్పు పెరుగు'],
+saveMeal:['Save to my diary','डायरी में सेव करें','డైరీలో సేవ్ చేయండి'],saved:['Saved','सेव हो गया','సేవ్ అయింది'],retry:['Check again','फिर से जाँचें','మళ్ళీ చూడండి'],
+notFood:['This does not look like food. Please take a photo of your plate.','यह खाना नहीं लगता। कृपया थाली की फ़ोटो लें।','ఇది భోజనంలా లేదు. దయచేసి ప్లేట్ ఫోటో తీయండి.'],
+good:['Good for you','आपके लिए अच्छा','మీకు మంచిది'],careful:['Be careful','ध्यान रखें','జాగ్రత్త'],nextTime:['Next time','अगली बार','తర్వాతి సారి'],est:['estimate','अनुमान','అంచనా'],unclear:['Photo was unclear, so numbers are rough.','फ़ोटो साफ़ नहीं थी, अंक अनुमानित हैं।','ఫోటో స్పష్టంగా లేదు, సంఖ్యలు అంచనా మాత్రమే.'],
+noPhotoHint:['No photo? Just type what you ate.','फ़ोटो नहीं? बस लिख दें क्या खाया।','ఫోటో లేదా? ఏమి తిన్నారో రాయండి.'],needIn:['Take a photo or type what you ate.','फ़ोटो लें या लिखें क्या खाया।','ఫోటో తీయండి లేదా ఏమి తిన్నారో రాయండి.'],
+tapMic:['Tap the mic and speak','माइक दबाकर बोलें','మైక్ నొక్కి మాట్లాడండి'],tapStop:['Listening… tap again when you finish','सुन रही हूँ… बोलकर फिर दबाएँ','వింటున్నాను… అయ్యాక మళ్ళీ నొక్కండి'],thinking:['Sakhi is thinking…','सखी सोच रही है…','సఖి ఆలోచిస్తోంది…'],speaking:['Sakhi is speaking… tap to stop','सखी बोल रही है… रोकने के लिए दबाएँ','సఖి మాట్లాడుతోంది… ఆపడానికి నొక్కండి'],
+typeHere:['Or type here…','या यहाँ लिखें…','లేదా ఇక్కడ టైప్ చేయండి…'],send:['Send','भेजें','పంపు'],hearAgain:['Hear again','फिर सुनें','మళ్ళీ వినండి'],fresh:['Start fresh','नई बातचीत','కొత్తగా మొదలు'],voiceOn:['Voice: on','आवाज़: चालू','వాయిస్: ఆన్'],voiceOff:['Voice: off','आवाज़: बंद','వాయిస్: ఆఫ్'],
+youSaid:['You said','आपने कहा','మీరు అన్నారు'],photoSent:['Photo sent','फ़ोटो भेजी','ఫోటో పంపారు'],attached:['Photo attached. Now ask your question.','फ़ोटो लग गई। अब सवाल पूछें।','ఫోటో జత అయింది. ఇప్పుడు ప్రశ్న అడగండి.'],
+s1:['How was my week?','मेरा हफ़्ता कैसा रहा?','నా వారం ఎలా ఉంది?'],s2:['Is rice okay for my liver?','क्या चावल मेरे लिवर के लिए ठीक है?','అన్నం నా లివర్‌కి మంచిదేనా?'],s3:['My stomach feels heavy. What should I eat?','पेट भारी लग रहा है। क्या खाऊँ?','కడుపు బరువుగా ఉంది. ఏమి తినాలి?'],s4:['Explain my medicine (send a photo)','मेरी दवा समझाओ (फ़ोटो भेजें)','నా మందు గురించి చెప్పు (ఫోటో పంపండి)'],s5:['What should I eat for dinner?','रात को क्या खाऊँ?','రాత్రికి ఏమి తినాలి?'],
+about:['About you','आपके बारे में','మీ గురించి'],callHer:['Sakhi calls you','सखी आपको बुलाती है','సఖి పిలిచే పేరు'],lang:['Language','भाषा','భాష'],age:['Age','उम्र','వయసు'],sex:['Sex','लिंग','లింగం'],female:['Female','महिला','స్త్రీ'],male:['Male','पुरुष','పురుషుడు'],
+height:['Height (cm)','लंबाई (सेमी)','ఎత్తు (సెం.మీ)'],weight:['Weight (kg)','वज़न (किलो)','బరువు (కిలో)'],activity:['Daily activity','रोज़ की गतिविधि','రోజువారీ శ్రమ'],
+a1:['Mostly sitting','ज़्यादातर बैठी रहती हूँ','ఎక్కువగా కూర్చుంటాను'],a2:['Housework, short walks','घर का काम, थोड़ा चलना','ఇంటి పని, కొంచెం నడక'],a3:['30–45 min walk daily','रोज़ 30–45 मिनट चलना','రోజూ 30–45 నిమిషాల నడక'],a4:['Very active','बहुत सक्रिय','చాలా చురుకుగా'],
+diet:['Food habit','खान-पान','ఆహారపు అలవాటు'],d1:['Vegetarian','शाकाहारी','శాకాహారం'],d2:['Eggetarian','अंडा खाती हूँ','గుడ్డు తింటాను'],d3:['Non-vegetarian','मांसाहारी','మాంసాహారం'],
+usual:['Usual food','रोज़ का खाना','సాధారణ ఆహారం'],concerns:['Health concerns','सेहत की परेशानियाँ','ఆరోగ్య సమస్యలు'],save:['Save','सेव करें','సేవ్ చేయండి'],savedOk:['Saved','सेव हो गया','సేవ్ అయింది'],
+medsT:['Medicines and times','दवाइयाँ और समय','మందులు మరియు సమయాలు'],medsS:['Sakhi reminds you on the home screen when it’s time.','समय होने पर सखी होम स्क्रीन पर याद दिलाएगी।','సమయం అయినప్పుడు సఖి హోమ్ స్క్రీన్‌లో గుర్తు చేస్తుంది.'],medName:['Medicine name','दवा का नाम','మందు పేరు'],addMed:['Add medicine','दवा जोड़ें','మందు జోడించు'],noMedsYet:['No medicines added.','कोई दवा नहीं जोड़ी।','మందులు జోడించలేదు.'],
+wj:['Weight journey','वज़न का सफ़र','బరువు ప్రయాణం'],wjEmpty:['Update your weight every week to see your progress here.','हर हफ़्ते वज़न अपडेट करें, यहाँ प्रगति दिखेगी।','ప్రతి వారం బరువు అప్‌డేట్ చేయండి, ఇక్కడ పురోగతి కనిపిస్తుంది.'],since:['since','से','నుండి'],
+numbers:['Your numbers','आपके आँकड़े','మీ సంఖ్యలు'],numEmpty:['Add age, height and weight to see your targets.','लक्ष्य देखने के लिए उम्र, लंबाई और वज़न डालें।','లక్ష్యాల కోసం వయసు, ఎత్తు, బరువు జోడించండి.'],
+kcalDay:['kcal a day','कैलोरी/दिन','కేలరీలు/రోజు'],proDay:['protein a day','प्रोटीन/दिन','ప్రోటీన్/రోజు'],fibDay:['fibre a day','फ़ाइबर/दिन','ఫైబర్/రోజు'],waterDay:['glasses of water','गिलास पानी','గ్లాసుల నీళ్ళు'],healthyW:['healthy weight up to','स्वस्थ वज़न तक','ఆరోగ్యకర బరువు వరకు'],
+bmiN:['Healthy','सामान्य','ఆరోగ్యకరం'],bmiO:['Overweight','ज़्यादा वज़न','అధిక బరువు'],bmiOb:['Obese','मोटापा','ఊబకాయం'],bmiU:['Underweight','कम वज़न','తక్కువ బరువు'],
+numNote:['Indian BMI cut-offs. For fatty liver, losing 5–10% of weight slowly helps a lot. Your doctor may set different targets.','भारतीय BMI मानक। फैटी लिवर में धीरे-धीरे 5–10% वज़न घटाना बहुत मदद करता है। डॉक्टर अलग लक्ष्य दे सकते हैं।','భారతీయ BMI ప్రమాణాలు. ఫ్యాటీ లివర్‌కి నెమ్మదిగా 5–10% బరువు తగ్గడం చాలా సహాయపడుతుంది. డాక్టర్ వేరే లక్ష్యాలు చెప్పవచ్చు.'],
+settings:['Settings','सेटिंग्स','సెట్టింగ్‌లు'],apiKey:['Google AI key','Google AI key','Google AI key'],accuracy:['Food reading','खाना पहचान','ఆహారం గుర్తింపు'],accFast:['Fast','तेज़','వేగంగా'],accBest:['Most accurate (slower)','सबसे सटीक (धीमा)','అత్యంత ఖచ్చితం (నెమ్మది)'],test:['Test key','की जाँचें','కీ పరీక్షించు'],works:['The key works','की काम कर रही है','కీ పనిచేస్తోంది'],
+signOut:['Sign out','साइन आउट','సైన్ అవుట్'],signedIn:['Saved to your Google account','आपके Google खाते में सेव','మీ Google ఖాతాలో సేవ్'],localMode:['Saved on this phone only','सिर्फ़ इस फ़ोन पर सेव','ఈ ఫోన్‌లో మాత్రమే సేవ్'],signInNow:['Sign in with Google','Google से साइन इन','Googleతో సైన్ ఇన్'],
+disclaimer:['Sakhi gives general information and photo estimates. She is not a doctor. Always check with your doctor before changing any medicine.','सखी सामान्य जानकारी और फ़ोटो से अनुमान देती है। वह डॉक्टर नहीं है। दवा बदलने से पहले डॉक्टर से पूछें।','సఖి సాధారణ సమాచారం, ఫోటో అంచనాలు ఇస్తుంది. ఆమె డాక్టర్ కాదు. మందులు మార్చే ముందు డాక్టర్‌ని అడగండి.'],
+needKey:['Please add the Google AI key in Profile → Settings.','कृपया प्रोफ़ाइल → सेटिंग्स में Google AI key डालें।','దయచేసి ప్రొఫైల్ → సెట్టింగ్‌లలో Google AI key పెట్టండి.'],noNet:['No internet right now. Please try again.','अभी इंटरनेट नहीं है। फिर कोशिश करें।','ఇప్పుడు ఇంటర్నెట్ లేదు. మళ్ళీ ప్రయత్నించండి.'],busy:['Too many requests. Please wait a minute.','बहुत अनुरोध। एक मिनट रुकें।','చాలా అభ్యర్థనలు. ఒక నిమిషం ఆగండి.'],keyBad:['The AI key is not working. Check Profile → Settings.','AI key काम नहीं कर रही। प्रोफ़ाइल → सेटिंग्स देखें।','AI key పనిచేయడం లేదు. ప్రొఫైల్ → సెట్టింగ్‌లు చూడండి.'],err:['Something went wrong. Please try again.','कुछ गड़बड़ हुई। फिर कोशिश करें।','ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.'],
+micDenied:['Please allow the microphone for this page.','कृपया माइक की अनुमति दें।','దయచేసి మైక్‌కి అనుమతి ఇవ్వండి.'],noMic:['Voice is not supported here. Please type, or open in Chrome.','यहाँ आवाज़ नहीं चलती। लिखें या Chrome में खोलें।','ఇక్కడ వాయిస్ పనిచేయదు. టైప్ చేయండి లేదా Chromeలో తెరవండి.'],heardNothing:['I could not hear you. Please try again.','मुझे सुनाई नहीं दिया। फिर से बोलें।','నాకు వినిపించలేదు. మళ్ళీ మాట్లాడండి.'],
+delQ:['Delete this meal?','यह खाना हटाएँ?','ఈ భోజనం తొలగించాలా?'],del:['Delete','हटाएँ','తొలగించు'],freshQ:['Start a fresh conversation?','नई बातचीत शुरू करें?','కొత్త సంభాషణ మొదలుపెట్టాలా?'],outQ:['Sign out from this phone?','इस फ़ोन से साइन आउट करें?','ఈ ఫోన్ నుండి సైన్ అవుట్ చేయాలా?'],
+signFail:['Sign-in did not finish. Please try again.','साइन-इन पूरा नहीं हुआ। फिर कोशिश करें।','సైన్-ఇన్ పూర్తి కాలేదు. మళ్ళీ ప్రయత్నించండి.'],welcome:['Welcome','स्वागत है','స్వాగతం'],
+gNo:['Have you eaten? Show me your plate and I will tell you what is good in it.','खाना खाया? थाली दिखाइए, मैं बताऊँगी क्या अच्छा है।','భోజనం చేశారా? ప్లేట్ చూపించండి, ఏది మంచిదో చెబుతాను.'],gW:['Only {n} glasses of water so far. Please have one now!','अभी तक सिर्फ़ {n} गिलास पानी। एक गिलास अभी पी लीजिए!','ఇప్పటి వరకు {n} గ్లాసుల నీళ్ళే. ఇప్పుడు ఒకటి తాగండి!'],gG:['{n} meals saved today. You are doing lovely!','आज {n} बार खाना सेव हुआ। बहुत अच्छा!','ఈరోజు {n} భోజనాలు సేవ్ అయ్యాయి. చాలా బాగుంది!']
+};
+const CONDS=[['liver','Fatty liver','फैटी लिवर','ఫ్యాటీ లివర్'],['gut','Weak digestion / gut','कमज़ोर पाचन','బలహీన జీర్ణక్రియ'],['metab','Slow metabolism','धीमा मेटाबॉलिज़्म','నెమ్మది మెటబాలిజం'],['sugar','High sugar / diabetes','शुगर / डायबिटीज़','షుగర్ / డయాబెటిస్'],['bp','High BP','हाई बीपी','హై బీపీ'],['thyroid','Thyroid','थायरॉइड','థైరాయిడ్'],['chol','High cholesterol','हाई कोलेस्ट्रॉल','హై కొలెస్ట్రాల్'],['acid','Acidity / gas','एसिडिटी / गैस','ఎసిడిటీ / గ్యాస్'],['constip','Constipation','कब्ज़','మలబద్ధకం']];
+const TYPES=['bf','lu','sn','di','dr'];
+
+/* ===== Indian food reference (approx. per serving; IFCT/common recipe values) =====
+   id, name, serving, kcal, protein, carbs, fibre, fat, satfat, sugar, sodium(mg) */
+const FOOD=`roti|Roti / chapati|1 medium|110|3.5|20|3|2|0.4|0.3|120
+phulka|Phulka (no oil)|1|80|2.7|16|2.4|0.5|0.1|0.2|90
+paratha|Plain paratha|1|200|4.5|28|3.5|8|3|0.5|250
+aloo_paratha|Aloo paratha|1|290|6|40|4|12|4|2|400
+puri|Puri|1|100|1.8|11|1|5.5|1|0.2|60
+naan|Naan|1|260|8|45|2|5|1.5|3|420
+jowar_roti|Jowar roti|1|130|4|27|3.5|1.5|0.2|0.4|100
+bajra_roti|Bajra roti|1|140|4|26|3|3|0.6|0.4|100
+ragi_roti|Ragi roti / ragi mudde (small)|1|140|3.5|26|3.6|2.5|0.4|0.3|150
+rice|White rice (cooked)|1 cup|195|4|43|0.6|0.4|0.1|0.1|2
+brown_rice|Brown rice (cooked)|1 cup|165|3.8|34|2.7|1.3|0.3|0.5|8
+jeera_rice|Jeera rice|1 cup|240|4.5|44|1|5|2|0.3|300
+curd_rice|Curd rice / perugu annam|1 cup|260|8|40|1|7|4|5|350
+pulihora|Pulihora / lemon or tamarind rice|1 cup|300|5|50|2|9|1.5|1|450
+pulao|Veg pulao|1 cup|280|6|45|3|8|2|2|420
+veg_biryani|Veg biryani|1 cup|330|7|50|3.5|11|3|3|600
+chicken_biryani|Chicken biryani|1 cup|420|20|48|2|16|5|2|750
+khichdi|Khichdi|1 cup|230|8|38|4|5|1.5|1|380
+poha|Poha|1 plate|250|5|40|2.5|8|1.2|3|380
+upma|Upma|1 plate|260|6|38|3|9|1.5|2|420
+idli|Idli|1 piece|58|2|12|0.6|0.2|0|0.1|130
+dosa|Plain dosa|1|170|4|28|1.2|5|1|0.5|300
+masala_dosa|Masala dosa|1|350|7|48|4|14|3|2|600
+pesarattu|Pesarattu (moong dosa)|1|200|10|26|5|6|1|1|320
+uttapam|Uttapam|1|230|6|36|3|7|1.2|2|420
+medu_vada|Medu vada / garelu|1|150|4.5|14|2|9|1.5|0.5|220
+oats|Oats porridge with milk|1 bowl|230|9|35|4|6|2.5|10|150
+bread|White bread|1 slice|75|2.5|14|0.7|1|0.2|1.5|140
+brown_bread|Brown bread|1 slice|70|3|12|1.8|1|0.2|1.5|130
+dal|Dal tadka|1 katori|180|9|22|5|6|2|1|450
+moong_dal|Moong dal (plain)|1 katori|150|9|20|5|4|0.8|1|400
+pappu|Pappu (Telugu dal, tomato/palak/mamidi)|1 katori|170|9|22|5|5|1.5|1|420
+sambar|Sambar|1 katori|130|6|18|5|4|0.8|3|500
+rasam|Rasam / charu|1 katori|60|2|8|1.5|2|0.3|2|550
+rajma|Rajma|1 katori|210|10|28|8|6|1|2|480
+chole|Chole / chana masala|1 katori|240|10|30|8|9|1.5|3|500
+dal_makhani|Dal makhani|1 katori|290|11|26|7|15|8|2|500
+kadhi|Kadhi / majjiga pulusu|1 katori|160|6|14|1|9|3|4|450
+sprouts|Sprouts salad|1 bowl|110|8|18|5|0.8|0.1|2|150
+mixed_veg|Mixed vegetable sabzi / curry|1 katori|130|3.5|14|4.5|7|1|4|380
+aloo_sabzi|Aloo sabzi / bangaladumpa kura|1 katori|180|3|25|3|8|1.2|1.5|400
+bhindi|Bhindi fry / bendakaya vepudu|1 katori|150|3|12|4.5|10|1.5|2.5|350
+palak_paneer|Palak paneer|1 katori|270|12|10|3.5|20|10|3|500
+paneer_masala|Paneer butter masala|1 katori|380|14|14|2|30|15|6|650
+baingan|Brinjal curry / vankaya kura|1 katori|140|2.5|12|5|9|1.3|5|400
+cabbage|Cabbage / beans poriyal (kura)|1 katori|100|2.5|10|4|6|1|4|320
+dondakaya|Dondakaya (tindora) fry|1 katori|150|2.5|10|4|11|1.5|3|350
+leafy|Leafy greens (palak / thotakura) curry|1 katori|90|4|8|4|5|0.8|1.5|300
+gongura|Gongura pachadi|1 tbsp|40|0.5|2|1|3.5|0.5|0.5|300
+pickle|Pickle (avakaya / achar)|1 tsp|35|0.2|0.8|0.4|3.5|0.5|0.2|350
+coconut_chutney|Coconut chutney|2 tbsp|70|1|3|2|6.5|5.5|1|150
+peanut_chutney|Peanut / palli chutney|2 tbsp|90|3.5|3|1.2|7.5|1.2|1|160
+salad|Green salad / cucumber|1 bowl|25|1|5|1.5|0.2|0|2.5|15
+raita|Raita|1 katori|80|3.5|6|0.6|4|2.4|5|200
+egg|Egg (boiled)|1|75|6.3|0.6|0|5|1.6|0.6|62
+omelette|Omelette (2 eggs)|1|190|13|2|0.5|14|4|1|350
+egg_curry|Egg curry|1 katori (2 eggs)|260|14|8|1.5|19|5|3|550
+chicken_curry|Chicken curry|1 katori|260|22|6|1.5|16|4|2|600
+chicken_grill|Tandoori / grilled chicken|100 g|180|27|3|0.5|7|2|1|450
+fish_curry|Fish curry / chepala pulusu|1 katori|220|20|6|1|13|3|2|550
+fish_fry|Fish fry|1 piece|230|20|6|0.5|14|3|0.5|400
+mutton|Mutton curry|1 katori|330|22|6|1.5|24|10|2|600
+curd|Curd / dahi / perugu|1 katori|60|3.1|4.7|0|3.3|2.1|4.7|46
+buttermilk|Buttermilk / chaas / majjiga|1 glass|40|2.5|3.5|0|1.5|1|3.5|250
+milk|Milk (toned)|1 glass|120|6|9.5|0|6|3.8|9.5|100
+paneer|Paneer|50 g|145|9|1.5|0|11|7|1|15
+lassi|Sweet lassi|1 glass|220|7|33|0|6|4|30|90
+chai_sugar|Tea with sugar|1 cup|90|2.5|13|0|3|2|12|40
+chai|Tea without sugar|1 cup|45|2.5|4|0|3|2|4|40
+coffee_sugar|Filter coffee with sugar|1 cup|100|3|14|0|3.5|2.2|13|40
+black_coffee|Black coffee|1 cup|5|0.3|0|0|0|0|0|5
+green_tea|Green tea|1 cup|2|0|0|0|0|0|0|2
+juice|Packaged fruit juice|1 glass|110|1|26|0.5|0.3|0|22|10
+coconut_water|Coconut water|1 glass|45|1.7|9|2.6|0.5|0.4|6|250
+soft_drink|Soft drink|1 can|140|0|35|0|0|0|35|30
+banana|Banana|1 medium|105|1.3|27|3|0.4|0.1|14|1
+apple|Apple|1 medium|95|0.5|25|4.4|0.3|0|19|2
+papaya|Papaya|1 cup|60|0.7|15|2.5|0.4|0.1|11|10
+guava|Guava|1|68|2.6|14|5.4|1|0.3|9|2
+orange|Orange|1|62|1.2|15|3.1|0.2|0|12|0
+mango|Mango|1 cup|100|1.4|25|2.6|0.6|0.1|23|2
+pomegranate|Pomegranate|1/2 cup|72|1.5|16|3.5|1|0.1|12|3
+watermelon|Watermelon|1 cup|46|0.9|11.5|0.6|0.2|0|9.4|2
+grapes|Grapes|1 cup|104|1.1|27|1.4|0.2|0.1|23|3
+samosa|Samosa|1|260|4|28|2.5|15|5|1.5|400
+pakora|Pakora / bajji|4 pieces|280|6|24|3|18|3|1.5|350
+mirchi_bajji|Mirchi bajji|2|250|4|22|3|16|2.5|2|380
+namkeen|Namkeen / mixture|1/2 cup|160|4|14|2|10|4|1|250
+marie|Marie biscuits|4|120|2|22|0.5|3|1.5|6|100
+cream_biscuit|Cream biscuits|2|140|1.5|20|0.4|6|3|10|80
+murmura|Puffed rice / murmura|1 cup|60|1|13|0.3|0.2|0|0|1
+roasted_chana|Roasted chana|1/4 cup|110|6|18|5|2|0.3|1|10
+peanuts|Peanuts|handful (30 g)|170|7.5|5|2.5|14|2|1|5
+almonds|Almonds|10|82|3|3|1.7|7|0.5|0.6|0
+walnuts|Walnuts|4 halves|92|2|2|1|9|0.9|0.4|0
+makhana|Roasted makhana|1 cup|105|3|23|4|0.3|0|0|5
+dhokla|Dhokla|2 pieces|130|5|20|2|3.5|0.6|4|450
+pav_bhaji|Pav bhaji|1 plate|450|10|60|7|18|7|8|1000
+vada_pav|Vada pav|1|300|6|40|3|13|3|3|600
+pani_puri|Pani puri|6|200|3|30|2.5|7|1.5|4|500
+maggi|Instant noodles|1 pack|350|8|50|2|13|6|2|1200
+gulab_jamun|Gulab jamun|1|150|2|23|0.3|6|3|20|30
+rasgulla|Rasgulla|1|120|2.5|27|0|1|0.5|25|20
+laddu|Laddu|1|180|3.5|22|1|9|4|15|20
+jalebi|Jalebi|2 pieces|200|1|30|0.3|8|2|25|10
+kheer|Kheer / payasam|1 katori|220|6|32|0.5|7|4|26|70
+halwa|Sooji halwa / kesari|1 katori|300|4|40|1|14|8|25|20
+ice_cream|Ice cream|1 scoop|140|2.5|16|0.5|7|4.5|14|50
+dark_choc|Dark chocolate|2 squares|110|1.5|9|2|8|4.5|5|5
+ghee|Ghee (added)|1 tsp|45|0|0|0|5|3.2|0|0
+oil|Oil (added)|1 tsp|40|0|0|0|4.5|0.7|0|0
+sugar|Sugar (added)|1 tsp|16|0|4|0|0|0|4|0
+honey|Honey|1 tsp|21|0|5.8|0|0|0|5.7|0
+papad|Papad (roasted)|1|35|2|6|1|0.3|0.1|0|250`;
+const NK=['kcal','protein','carbs','fiber','fat','satfat','sugar','sodium'];
+const DB={};FOOD.split('\n').forEach(l=>{const p=l.split('|');const o={id:p[0],name:p[1],serving:p[2]};NK.forEach((k,i)=>o[k]=+p[3+i]);DB[o.id]=o});
+const DBLIST=Object.values(DB).map(f=>`${f.id}: ${f.name} (${f.serving})`).join('\n');
+
+/* ===== state ===== */
+const DEF={profile:{lang:'',name:'',age:'',sex:'female',height:'',weight:'',activity:'a2',diet:'d1',cuisine:'',conds:['liver','gut','metab'],onboarded:false},settings:{key:'',acc:'fast',voice:true},meds:[],weights:[],water:{},taken:{},reviews:{},greet:{},chat:[],meals:[]};
+let st=JSON.parse(JSON.stringify(DEF));
+let user=null,mode='',fb=null,auth=null,db=null;
+const L=()=>st.profile.lang||LS.get('ms_lang','')||'en';
+const t=k=>{const v=S[k];return v?v[LANG[L()].i]:k};
+const nm=()=>st.profile.name||(L()==='te'?'అమ్మ':L()==='hi'?'माँ':'Maa');
+function applyI18n(){document.documentElement.lang=L();$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph))}
+const ckey=()=>'ms_data_'+(user?user.uid:'local');
+function merge(d){if(!d)return;for(const k of Object.keys(DEF)){if(d[k]===undefined)continue;st[k]=(k==='profile'||k==='settings')?{...st[k],...d[k]}:d[k]}}
+function cacheLocal(){const cut=Date.now()-7*864e5;const slim={...st,meals:st.meals.map(m=>m.ts<cut?{...m,thumb:''}:m)};LS.set(ckey(),slim);if(st.profile.lang)LS.set('ms_lang',st.profile.lang)}
+let saveT;
+function persist(){cacheLocal();if(mode!=='cloud')return;clearTimeout(saveT);saveT=setTimeout(async()=>{try{const{doc,setDoc}=fb.fs;const o={};['profile','settings','meds','weights','water','taken','reviews','greet'].forEach(k=>o[k]=st[k]);o.chat=st.chat.slice(-30);o.updated=Date.now();await setDoc(doc(db,'users',user.uid),o,{merge:true})}catch(e){console.warn('save',e)}},500)}
+async function putMeal(m){st.meals.push(m);cacheLocal();if(mode==='cloud'){try{const{doc,setDoc}=fb.fs;await setDoc(doc(db,'users',user.uid,'meals',m.id),m)}catch(e){console.warn(e)}}}
+async function dropMeal(id){st.meals=st.meals.filter(m=>m.id!==id);cacheLocal();if(mode==='cloud'){try{const{doc,deleteDoc}=fb.fs;await deleteDoc(doc(db,'users',user.uid,'meals',id))}catch(e){}}}
+async function loadCloud(){const{doc,getDoc,collection,query,where,getDocs}=fb.fs;const s=await getDoc(doc(db,'users',user.uid));if(s.exists())merge(s.data());const since=dayOf(new Date(Date.now()-35*864e5));const r=await getDocs(query(collection(db,'users',user.uid,'meals'),where('day','>=',since)));st.meals=r.docs.map(d=>d.data()).sort((a,b)=>a.ts-b.ts);cacheLocal()}
+
+/* ===== targets ===== */
+function targets(){const p=st.profile,w=+p.weight,h=+p.height,a=+p.age;if(!w||!h||!a)return null;const m=h/100,bmi=w/(m*m),bmr=10*w+6.25*h-5*a+(p.sex==='male'?5:-161);
+  const tdee=bmr*({a1:1.2,a2:1.375,a3:1.55,a4:1.725}[p.activity]||1.375),lose=bmi>=23,kcal=Math.round((lose?Math.max(tdee-400,p.sex==='male'?1500:1200):tdee)/10)*10,refW=Math.min(w,22.9*m*m);
+  return{bmi,kcal,lose,goalW:Math.round(22.9*m*m),protein:Math.max(50,Math.round(1.1*refW)),fiber:30,carbs:Math.round(kcal*.45/4),fat:Math.round(kcal*.28/9),satfat:Math.round(kcal*.07/9),sugar:25,sodium:2000,glasses:Math.max(8,Math.min(12,Math.round(w*35/250)))}}
+const T=()=>targets()||{kcal:1500,protein:55,fiber:30,carbs:170,fat:45,satfat:12,sugar:25,sodium:2000,glasses:8};
+const bmiL=b=>t(b<18.5?'bmiU':b<23?'bmiN':b<25?'bmiO':'bmiOb');
+function totals(day){const o={};NK.forEach(k=>o[k]=0);st.meals.filter(m=>m.day===day).forEach(m=>NK.forEach(k=>o[k]+=+(m.a?.[k])||0));return o}
+const hm=d=>new Date(d).toLocaleTimeString(L()==='en'?'en-IN':L()+'-IN',{hour:'numeric',minute:'2-digit'});
+
+/* ===== AI context ===== */
+function ctx(){const p=st.profile,tg=targets(),tm=st.meals.filter(m=>m.day===today()),tt=totals(today());const past=[];for(let i=6;i>=1;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dayOf(d),x=totals(k),n=st.meals.filter(m=>m.day===k).length;if(n)past.push(`${k}: ${n} meals, ${Math.round(x.kcal)} kcal, protein ${Math.round(x.protein)} g, fibre ${Math.round(x.fiber)} g, sugar ${Math.round(x.sugar)} g, water ${st.water[k]||0}`)}
+  return `ABOUT HER: called "${nm()}", ${p.age||'?'} years, ${p.sex}, ${p.height||'?'} cm, ${p.weight||'?'} kg${tg?`, BMI ${tg.bmi.toFixed(1)}`:''}. Lives in India. Activity: ${S[p.activity]?.[0]||''}. Food habit: ${S[p.diet]?.[0]||''}. Usual food: ${p.cuisine||'Indian home food'}. Health concerns: ${p.conds.map(c=>CONDS.find(x=>x[0]===c)?.[1]).filter(Boolean).join(', ')||'none'}.
+MEDICINES: ${st.meds.map(m=>`${m.name} at ${m.time}${(st.taken[today()]||[]).includes(m.id)?' (taken today)':''}`).join('; ')||'none listed'}.
+WEIGHT LOG: ${st.weights.slice(-6).map(w=>w.day+' '+w.kg+'kg').join(', ')||'none'}.
+TARGETS: ${tg?`${tg.kcal} kcal, protein ${tg.protein} g, fibre 30 g, sat fat < ${tg.satfat} g, sugar < 25 g, sodium < 2000 mg, ${tg.glasses} glasses water`:'not set'}.
+TODAY (${new Date().toLocaleString('en-IN',{weekday:'long',hour:'numeric',minute:'2-digit'})}): ${tm.map(m=>`${S[m.type]?.[0]||m.type}: ${m.a?.dish||m.note}`).join('; ')||'nothing logged yet'}. Totals ${Math.round(tt.kcal)} kcal, protein ${Math.round(tt.protein)} g, fibre ${Math.round(tt.fiber)} g, sugar ${Math.round(tt.sugar)} g, sodium ${Math.round(tt.sodium)} mg. Water ${st.water[today()]||0} glasses.
+PAST DAYS:\n${past.join('\n')||'none'}
+LANGUAGE: always reply in ${LANG[L()].ai}.`}
+const PERSONA=()=>`You are Sakhi, a warm, cheerful companion inside ${nm()}'s health app, like a loving daughter who knows nutrition well. Always call her "${nm()}". Speak like a real person: short sentences, gentle, encouraging, a little playful, never scolding or scary. Make every answer personal using her day and past days.
+Nutrition knowledge: for fatty liver (MASLD) limit added sugar, sweets, sugary tea, juice, maida, fried snacks, ghee/butter/vanaspati, processed meat, alcohol; favour vegetables, dal and legumes, millets and whole grains, curd and buttermilk, nuts and seeds, whole fruit in moderation, lean protein; black coffee is fine. Gut: fibre variety, fermented foods, enough water, regular meal times. Metabolism: protein every meal, low-GI carbs, a 10-minute walk after meals, good sleep. You are not a doctor.`;
+const CHAT_SYS=()=>PERSONA()+`\n${ctx()}\nYour replies are read aloud: no markdown, no symbols, no emojis, no tables; short natural sentences. Under 90 words unless she asks for more.
+Medicines: explain what it is usually for, how it works in simple words, when to take it relative to food, common side effects, liver cautions and clashes with her other medicines. Never tell her to start, stop or change a dose; say to ask her doctor. If a photo is attached, read it carefully (medicine strip, label, lab report) and explain gently.
 If she mentions chest pain, vomiting blood, black stools, yellow eyes or skin, confusion, severe belly pain, fainting or breathing trouble, first tell her lovingly but clearly to get emergency help now: call 112 or 108.`;
-function renderChat(){$('#sugg').innerHTML=chat.length?'':SUGG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
-$('#msgs').innerHTML=chat.map((m,i)=>`<div class="msg ${m.role==='user'?'user':'model'}">${m.img?'<span class="small">Photo sent · </span>':''}${esc(m.text).replace(/\n/g,'<br>')}${m.role==='model'?`<br><button class="re" data-say="${i}" type="button">Hear again</button>`:''}</div>`).join('');
-$('#voiceTog').textContent=settings.voice?'Voice: on':'Voice: off';setState('idle')}
-$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;if(/strip/.test(t)){$('#askImg').click();$('#q').value='Explain this medicine';return}$('#q').value=t;send()});
-$('#msgs').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(chat[+b.dataset.say]?.text||'')});
-$('#askImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{askPhoto=shrink(await loadImg(f),1280,.85);$('#attName').textContent='Photo attached. Now ask your question.'}catch(er){toast(er.message)}});
+
+/* ===== Gemini ===== */
+async function gem(parts,{system,json,history,model}={}){
+  if(!st.settings.key){throw new Error(t('needKey'))}
+  const body={contents:(history||[]).concat([{role:'user',parts}])};if(system)body.systemInstruction={parts:[{text:system}]};if(json)body.generationConfig={responseMimeType:'application/json'};
+  let r;try{r=await fetch(`${API}/models/${encodeURIComponent(model||M_FAST)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':st.settings.key},body:JSON.stringify(body)})}catch(e){throw new Error(t('noNet'))}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const m=d.error?.message||'';if(r.status===404&&model&&model!==M_FAST)return gem(parts,{system,json,history,model:M_FAST});if(/api key/i.test(m)||r.status===403||r.status===401)throw new Error(t('keyBad'));if(r.status===429)throw new Error(t('busy'));throw new Error(t('err'))}
+  const c=d.candidates?.[0],txt=(c?.content?.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join('');if(!txt)throw new Error(t('err'));return txt}
+const pj=s=>{try{return JSON.parse(s)}catch(e){const m=s.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error(t('err'))}};
+function md(s){const o=[];let ul=false;esc(s).split('\n').forEach(l=>{l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*/,'');const b=l.match(/^\s*[-*•]\s+(.*)/);if(b){if(!ul){o.push('<ul>');ul=true}o.push('<li>'+b[1]+'</li>')}else{if(ul){o.push('</ul>');ul=false}if(l.trim())o.push('<p>'+l+'</p>')}});if(ul)o.push('</ul>');return o.join('')}
+const clean=s=>String(s).replace(/[*#_`>|]/g,'').replace(/\[(.*?)\]\(.*?\)/g,'$1').trim();
+
+/* ===== audio: natural voice (Gemini TTS) with phone voice fallback ===== */
+let AC=null,curSrc=null,ttsBroken=false,speakSeq=0;
+const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume();return AC};
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+function setState(s){document.body.classList.remove('listening','thinking','talking');if(s!=='idle')document.body.classList.add(s);const e=$('#stTxt');if(e)e.textContent={idle:t('tapMic'),listening:t('tapStop'),thinking:t('thinking'),talking:t('speaking')}[s]}
+function stopSpeak(){speakSeq++;try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{speechSynthesis.cancel()}catch(e){}setState('idle')}
+async function speak(text){text=clean(text).slice(0,900);if(!st.settings.voice||!text)return;stopSpeak();const my=++speakSeq;
+  if(st.settings.key&&!ttsBroken&&ac()){try{
+    const r=await fetch(`${API}/models/${M_TTS}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':st.settings.key},body:JSON.stringify({contents:[{parts:[{text:`Say this warmly and gently, like a caring young Indian woman talking to her mother, with natural ${LANG[L()].ai.split(' in ')[0].replace('simple, warm ','')} pronunciation:\n${text}`}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Aoede'}}}}})});
+    if(!r.ok)throw new Error('tts '+r.status);const d=await r.json();const p=(d.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData||x.inline_data);const id=p&&(p.inlineData||p.inline_data);if(!id)throw new Error('no audio');
+    if(my!==speakSeq)return;const rate=+((id.mimeType||id.mime_type||'').match(/rate=(\d+)/)||[0,24000])[1];const bin=atob(id.data),n=bin.length>>1,buf=AC.createBuffer(1,n,rate),ch=buf.getChannelData(0);
+    for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;ch[i]=v/32768}
+    const src=AC.createBufferSource();src.buffer=buf;src.connect(AC.destination);src.onended=()=>{if(curSrc===src){curSrc=null;setState('idle')}};curSrc=src;setState('talking');src.start();return}
+  catch(e){console.warn('Natural voice unavailable, using phone voice',e);ttsBroken=true}}
+  if(!('speechSynthesis' in window)||my!==speakSeq)return;const code=LANG[L()].code,vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang.replace('_','-')===code)||vs.find(v=>v.lang.startsWith(code.slice(0,2)));
+  const parts=text.split(/(?<=[.!?।])\s+/).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=code;if(v)u.voice=v;u.rate=.95;if(!i)u.onstart=()=>setState('talking');if(i===parts.length-1)u.onend=()=>setState('idle');u.onerror=()=>setState('idle');speechSynthesis.speak(u)})}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+
+/* recording to 16 kHz WAV (Gemini hears it directly, works well for Hindi and Telugu) */
+let rec=null;
+async function startRec(){const a=ac();if(!a||!navigator.mediaDevices?.getUserMedia)throw new Error(t('noMic'));let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}})}catch(e){throw new Error(t('micDenied'))}
+  const src=a.createMediaStreamSource(stream),proc=a.createScriptProcessor(4096,1,1),bufs=[];src.connect(proc);proc.connect(a.destination);
+  proc.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);bufs.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i+=64)s+=d[i]*d[i];drawWave(Math.min(1,Math.sqrt(s/(d.length/64))*6))};
+  rec={stream,src,proc,bufs,rate:a.sampleRate,t0:Date.now(),timer:setTimeout(()=>finishRec(),45000)}}
+function stopRecRaw(){if(!rec)return null;const r=rec;rec=null;clearTimeout(r.timer);try{r.proc.disconnect();r.src.disconnect()}catch(e){}r.stream.getTracks().forEach(x=>x.stop());drawWave(0);
+  const len=r.bufs.reduce((s,b)=>s+b.length,0);if(len<r.rate*0.6)return null;const all=new Float32Array(len);let o=0;r.bufs.forEach(b=>{all.set(b,o);o+=b.length});
+  const ratio=r.rate/16000,n=Math.floor(len/ratio),pcm=new Int16Array(n);for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,all[Math.floor(i*ratio)]));pcm[i]=v<0?v*32768:v*32767}
+  const buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),ws=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
+  ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*2,true);
+  new Int16Array(buf,44).set(pcm);let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(bin)}
+function drawWave(lv){const w=$('#wave');if(!w)return;[...w.children].forEach((b,i)=>b.style.height=Math.max(4,lv*28*(0.5+Math.abs(Math.sin(Date.now()/120+i)))*1)+'px')}
+
+/* ===== images ===== */
+const loadImg=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(t('err')));i.src=URL.createObjectURL(f)});
+function shrink(img,max,q){const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+const b64=u=>u.split(',')[1],safeImg=u=>typeof u==='string'&&u.startsWith('data:image/')?u:'';
+
+/* ===== Sakhi mounting ===== */
+let skN=0;function mountSakhi(el){const n=++skN;el.innerHTML=$('#sakhiT').innerHTML.replace(/\b(skn|dup|kur)\b/g,'$1'+n)}
+$$('.sk').forEach(mountSakhi);
+
+/* ===== navigation ===== */
+function show(id){['splash','signin','onb'].forEach(s=>$('#'+s).classList.toggle('on',s===id));const app=id==='app';$('#app').classList.toggle('on',app);$('#tabs').classList.toggle('on',app)}
+function go(v){$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);if(v!=='talk'&&!rec)stopSpeak();({home:renderHome,snap:()=>resetSnap(false),talk:renderChat,me:fillMe})[v]?.()}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));$('#meBtn').addEventListener('click',()=>go('me'));
+
+/* ===== sign in ===== */
+const isWebView=/(; wv\)|WhatsApp|FBAN|FBAV|Instagram|Line\/)/i.test(navigator.userAgent);
+function renderSignin(){applyI18n();$('#wvWarn').hidden=!isWebView;$('#siLangs').innerHTML=Object.entries(LANG).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${L()===k}">${v.name}</button>`).join('');show('signin')}
+$('#siLangs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LS.set('ms_lang',b.dataset.l);st.profile.lang=st.profile.lang||'';renderSignin()});
+$('#gBtn').addEventListener('click',async()=>{if(!fb){toast(t('err'));return}const p=new fb.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  try{await fb.au.signInWithPopup(auth,p)}catch(e){if(/popup|cancelled-popup|operation-not-supported/i.test(e.code||'')){try{await fb.au.signInWithRedirect(auth,p)}catch(e2){toast(t('signFail'))}}else if(e.code!=='auth/popup-closed-by-user')toast(t('signFail'))}});
+$('#localBtn').addEventListener('click',()=>{LS.set('ms_mode','local');mode='local';user=null;merge(LS.get(ckey(),null));afterLoad()});
+
+/* ===== onboarding: asked ONCE, saved after every step ===== */
+let ob=0;const ftin=()=>{const i=Math.round((+st.profile.height||152)/2.54);return[Math.floor(i/12),i%12]};
+const OB=[
+ {q:'oLang',body:()=>`<div class="choices one">${Object.entries(LANG).map(([k,v])=>`<button type="button" data-ol="${k}" aria-pressed="${L()===k}">${v.name}</button>`).join('')}</div>`},
+ {q:'oName',body:()=>`<div class="big"><input id="o1" value="${esc(st.profile.name||nm())}"></div>`,save:()=>st.profile.name=$('#o1').value.trim()},
+ {q:'oAge',body:()=>`<div class="big"><input id="o1" type="number" inputmode="numeric" value="${esc(st.profile.age)}" placeholder="${t('yrs')}"></div>`,save:()=>st.profile.age=$('#o1').value},
+ {q:'oHeight',body:()=>{const[f,i]=ftin();return `<div class="row big"><label class="f"><span>${t('feet')}</span><input id="o1" type="number" inputmode="numeric" value="${f}"></label><label class="f"><span>${t('inches')}</span><input id="o2" type="number" inputmode="numeric" value="${i}"></label></div>`},save:()=>st.profile.height=String(Math.round(((+$('#o1').value||0)*12+(+$('#o2').value||0))*2.54))},
+ {q:'oWeight',body:()=>`<div class="big"><input id="o1" type="number" inputmode="decimal" step="0.1" value="${esc(st.profile.weight)}" placeholder="${t('kg')}"></div>`,save:()=>{st.profile.weight=$('#o1').value;logWeight()}},
+ {q:'oConds',body:()=>`<div class="choices">${CONDS.map(c=>`<button type="button" data-oc="${c[0]}" aria-pressed="${st.profile.conds.includes(c[0])}">${c[1+LANG[L()].i]}</button>`).join('')}</div>`},
+ {q:'oAct',body:()=>`<div class="choices one">${['a1','a2','a3','a4'].map(a=>`<button type="button" data-oa="${a}" aria-pressed="${st.profile.activity===a}">${t(a)}</button>`).join('')}</div>`},
+ {q:'oFood',body:()=>`<div class="choices" style="margin-bottom:12px">${['d1','d2','d3'].map(d=>`<button type="button" data-od="${d}" aria-pressed="${st.profile.diet===d}">${t(d)}</button>`).join('')}</div><input id="o1" value="${esc(st.profile.cuisine)}" placeholder="${t('foodPh')}">`,save:()=>st.profile.cuisine=$('#o1').value.trim()},
+ {q:'oKey',body:()=>`<input id="o1" type="password" value="${esc(st.settings.key)}" placeholder="AIza…"><p class="tiny mut" style="margin-top:8px">aistudio.google.com/apikey</p>`,save:()=>{const k=$('#o1').value.trim();if(k)st.settings.key=k}}];
+function drawOb(){applyI18n();const s=OB[ob];$('#obQ').textContent=t(s.q);$('#obBody').innerHTML=s.body();$('#obProg').style.width=((ob+1)/OB.length*100)+'%';$('#obBack').style.visibility=ob?'visible':'hidden';$('#obNext').textContent=ob===OB.length-1?(st.settings.key?t('begin'):t('skip')):t('next');show('onb')}
+$('#obBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ol){st.profile.lang=d.ol;persist();drawOb()}else if(d.oc){const c=st.profile.conds;st.profile.conds=c.includes(d.oc)?c.filter(x=>x!==d.oc):c.concat(d.oc);b.setAttribute('aria-pressed',st.profile.conds.includes(d.oc))}
+  else if(d.oa){st.profile.activity=d.oa;drawOb()}else if(d.od){const cu=$('#o1').value;st.profile.diet=d.od;drawOb();$('#o1').value=cu}});
+$('#obBody').addEventListener('input',()=>{if($('#o1')&&OB[ob].q==='oKey'){$('#obNext').textContent=$('#o1').value.trim()?t('begin'):t('skip')}});
+$('#obNext').addEventListener('click',()=>{if(!st.profile.lang)st.profile.lang=L();OB[ob].save?.();persist();if(ob<OB.length-1){ob++;drawOb();return}st.profile.onboarded=true;persist();startApp();toast(t('welcome')+', '+nm()+'!')});
+$('#obBack').addEventListener('click',()=>{OB[ob].save?.();persist();if(ob>0){ob--;drawOb()}});
+function logWeight(){const w=+st.profile.weight;if(!w)return;st.weights=st.weights.filter(x=>x.day!==today());st.weights.push({day:today(),kg:w})}
+
+/* ===== home ===== */
+const scoreC=n=>n>=7?'':n>=4?'mid':'low';
+function greetLocal(){const h=new Date().getHours(),n=st.meals.filter(m=>m.day===today()).length,w=st.water[today()]||0;const hello=t(h<12?'gm':h<17?'ga':'ge');let m;if(!n)m=t('gNo');else if(w<3&&h>12)m=t('gW').replace('{n}',w);else m=t('gG').replace('{n}',n);return {h:`${hello}, ${nm()}!`,m}}
+let greetBusy=false;
+async function greet(){const h=new Date().getHours(),part=h<12?'a':h<17?'b':'c',key=today()+part+L()+st.meals.filter(m=>m.day===today()).length+'|'+(st.water[today()]||0);
+  const show=g=>{$('#gTxt').innerHTML=`<b>${esc(g.h)}</b><br>${esc(g.m)}`;$('#gTxt').dataset.say=g.h+' '+g.m};
+  if(st.greet?.k===key){show(st.greet);return}show(greetLocal());if(!st.settings.key||greetBusy)return;greetBusy=true;
+  try{const r=pj(await gem([{text:ctx()+`\nWrite Sakhi's greeting for ${nm()} right now as JSON {"h":"2-4 word hello","m":"one or two short warm sentences mentioning something specific from her day or past days (a missing meal, water, a good choice, a medicine, progress) with a tiny nudge"}. No emojis.`}],{system:PERSONA(),json:true}));if(r.h&&r.m){st.greet={k:key,h:r.h,m:r.m};persist();show(st.greet)}}catch(e){}greetBusy=false}
+function renderHome(){const d=new Date(),tg=T(),tt=totals(today());
+  $('#hDate').textContent=d.toLocaleDateString(L()==='en'?'en-IN':L()+'-IN',{weekday:'long',day:'numeric',month:'long'});$('#hName').textContent=nm();
+  const me=$('#meBtn');me.innerHTML=user?.photoURL?`<img src="${esc(user.photoURL)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover" referrerpolicy="no-referrer">`:esc((nm()[0]||'M').toUpperCase());
+  greet();
+  const R=[[tt.kcal,tg.kcal,'#ff7a45',70,'cal',''],[tt.protein,tg.protein,'#2f7fe8',53,'pro','g'],[tt.fiber,tg.fiber,'#16916a',36,'fib','g']];
+  $('#rings').innerHTML=`<svg viewBox="0 0 170 170">${R.map(([v,g,c,r])=>{const C=2*Math.PI*r,p=Math.min(1,v/g);return `<circle cx="85" cy="85" r="${r}" fill="none" stroke="${c}22" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="${r}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(p*C).toFixed(1)} ${C.toFixed(1)}" opacity="${p>0?1:0}"/>`}).join('')}</svg><div class="c"><b>${Math.round(tt.kcal)}</b><span class="tiny mut">/ ${tg.kcal} kcal</span></div>`;
+  $('#ringLg').innerHTML=R.map(([v,g,c,,k,u])=>`<div><i style="background:${c}"></i><span>${t(k)}</span><b>${Math.round(v)}<small> / ${g}${u}</small></b></div>`).join('');
+  const BR=[['carbs','carb','g',0],['fat','fat','g',0],['satfat','sat','g',1],['sugar','sug','g',1],['sodium','salt','mg',1]];
+  $('#bars').innerHTML=BR.map(([k,l,u,lim])=>{const g=tg[k],v=tt[k],over=lim&&v>g;return `<div class="bar ${lim?'lim':''} ${over?'over':''}"><div class="l"><span>${t(l)}</span><span>${Math.round(v)}/${g}${u}</span></div><div class="tr"><i style="width:${Math.min(100,v/g*100).toFixed(0)}%"></i></div></div>`}).join('');
+  const lm=st.meals.filter(m=>m.day===today()&&m.a?.liver),avg=lm.length?lm.reduce((s,m)=>s+(+m.a.liver||0),0)/lm.length:0;
+  $('#livN').textContent=lm.length?avg.toFixed(1):'–';$('#livI').style.left=(avg*10)+'%';$('#livTxt').textContent=lm.length?t(avg>=7?'liverGood':avg>=4?'liverOk':'liverBad'):t('liverNone');
+  $('#livPill').className='pill '+(lm.length?scoreC(avg):'');$('#livPill').textContent=lm.length?`${t('liver')} ${avg.toFixed(1)}`:t('today');
+  renderWater();renderMeds();
+  const tm=st.meals.filter(m=>m.day===today()).sort((a,b)=>a.ts-b.ts);
+  $('#mealList').innerHTML=tm.length?tm.map(mealRow).join(''):`<p class="mut">${t('noMeals')}</p>`;
+  $('#review').innerHTML=st.reviews[today()]?md(st.reviews[today()]):'';$('#reviewBtn').textContent=st.reviews[today()]?t('again'):t('askSakhi');
+  const days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);return x}),vals=days.map(x=>totals(dayOf(x)).kcal),mx=Math.max(tg.kcal*1.25,...vals);
+  $('#week').innerHTML=days.map((x,i)=>`<div class="${i===6?'td':''}"><span class="tiny">${vals[i]?Math.round(vals[i]):''}</span><i class="${vals[i]>tg.kcal*1.05?'over':''}" style="height:${(vals[i]/mx*80).toFixed(0)}%"></i><span>${x.toLocaleDateString(L()==='en'?'en-IN':L()+'-IN',{weekday:'short'})}</span></div>`).join('')}
+function mealRow(m){const a=m.a||{},img=safeImg(m.thumb);return `<div class="meal" data-open="${esc(m.id)}">${img?`<img src="${img}" alt="">`:'<span class="ph"></span>'}<span style="flex:1"><b>${esc(t(m.type))}</b> <span class="tiny mut">${esc(hm(m.ts))}</span><br><span class="small">${esc(a.dish||m.note||'')}</span><br><span class="pill ${scoreC(+a.liver)}">${t('liver')} ${esc(a.liver??'?')}/10</span></span><span class="k">${Math.round(+a.kcal||0)}<small>kcal</small></span></div><div id="d-${esc(m.id)}" hidden>${analysisHTML(a,false)}<button class="link" data-del="${esc(m.id)}" style="color:var(--r)!important">${t('del')}</button></div>`}
+document.addEventListener('click',async e=>{const o=e.target.closest('[data-open]');if(o){const el=document.getElementById('d-'+o.dataset.open);if(el)el.hidden=!el.hidden}
+  const d=e.target.closest('[data-del]');if(d&&confirm(t('delQ'))){await dropMeal(d.dataset.del);delete st.reviews[today()];persist();renderHome()}
+  const k=e.target.closest('[data-take]');if(k){const id=k.dataset.take,tk=st.taken[today()]||[];st.taken[today()]=tk.includes(id)?tk.filter(x=>x!==id):tk.concat(id);persist();renderMeds()}});
+function renderWater(){const g=T().glasses,n=st.water[today()]||0;$('#wTxt').textContent=`${n} / ${g} ${t('glasses')}. ${t('tapGlass')}`;
+  $('#drops').innerHTML=[...Array(g)].map((_,i)=>`<button type="button" data-w="${i}" class="${i<n?'full':''}" aria-label="${i+1}"><svg viewBox="0 0 24 32"><path d="M12 2C12 2 3 13 3 20a9 9 0 0 0 18 0C21 13 12 2 12 2z" fill="currentColor"/></svg></button>`).join('')}
+$('#drops').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w,n=st.water[today()]||0;st.water[today()]=i<n?i:i+1;persist();renderWater();if(st.water[today()]===T().glasses)toast(t('wellDone'))});
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const fmtT=s=>{const[h,m]=s.split(':');const d=new Date();d.setHours(+h,+m);return hm(d)};
+function renderMeds(){const tk=st.taken[today()]||[];$('#medCard').style.display=st.meds.length?'':'none';
+  $('#medList').innerHTML=st.meds.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(m=>{const d=tk.includes(m.id);return `<div class="med ${d?'done':''}"><span class="t">${esc(fmtT(m.time))}</span><span class="n">${esc(m.name)}</span><button type="button" class="${d?'ghost':''}" data-take="${esc(m.id)}">${d?'✓ '+t('taken'):t('markTaken')}</button></div>`}).join('');
+  $('#alerts').innerHTML=st.meds.filter(m=>m.time<=nowHM()&&!tk.includes(m.id)).map(m=>`<div class="alert"><span><b>${t('timeFor')} ${esc(m.name)}</b><br><span class="tiny mut">${esc(fmtT(m.time))}</span></span><button type="button" data-take="${esc(m.id)}">${t('markTaken')}</button></div>`).join('')}
+$('#talkBtn').addEventListener('click',()=>go('talk'));$('#hearBtn').addEventListener('click',()=>speak($('#gTxt').dataset.say||''));
+$('#reviewBtn').addEventListener('click',async()=>{const b=$('#reviewBtn');b.disabled=true;b.textContent=t('thinking');
+  try{const s=await gem([{text:ctx()+`\nGive ${nm()} a short day check (under 120 words): one warm line on how her day is going, then 3-4 lines starting with "- " on what is missing or too much (protein, fibre, vegetables, fermented food, water, sugar, salt), then 2 specific dishes from her usual food for the next meal that fill the gaps and suit fatty liver and gut health.`}],{system:PERSONA()});
+    st.reviews={[today()]:s};persist();$('#review').innerHTML=md(s);speak(s.split('\n')[0])}catch(e){toast(e.message)}b.disabled=false;b.textContent=t('again')});
+
+/* ===== snap a meal ===== */
+let pick='',photo=null,draft=null;const camDefault=$('#camCta').outerHTML;
+const guessType=()=>{const h=new Date().getHours();return h<11?'bf':h<15?'lu':h<19?'sn':'di'};
+function resetSnap(full){if(full||!pick)pick=guessType();if(full){photo=null;draft=null;$('#note').value='';$('#result').innerHTML='';$('#cam').querySelector('img')?.remove();if(!$('#camCta'))$('#cam').insertAdjacentHTML('afterbegin',camDefault)}
+  const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());if(full||!$('#when').value)$('#when').value=n.toISOString().slice(0,16);
+  $('#types').innerHTML=TYPES.map(k=>`<button type="button" data-ty="${k}" aria-pressed="${k===pick}">${t(k)}</button>`).join('');applyI18n()}
+$('#types').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(b){pick=b.dataset.ty;resetSnap(false)}});
+async function onPhoto(f){if(!f)return;try{const img=await loadImg(f);photo={big:shrink(img,1600,.88),thumb:shrink(img,320,.72)};$('#camCta')?.remove();$('#cam').querySelector('img')?.remove();$('#cam').insertAdjacentHTML('afterbegin',`<img src="${photo.big}" alt="">`);$('#result').innerHTML=''}catch(e){toast(e.message)}}
+$('#camIn').addEventListener('change',e=>{onPhoto(e.target.files[0]);e.target.value=''});$('#galIn').addEventListener('change',e=>{onPhoto(e.target.files[0]);e.target.value=''});
+function itemN(it){const u=it.ref&&DB[it.ref]?DB[it.ref]:it.unit;const o={};NK.forEach(k=>o[k]=(+u?.[k]||0)*it.qty);return o}
+function sumItems(items){const o={};NK.forEach(k=>o[k]=0);items.forEach(it=>{const n=itemN(it);NK.forEach(k=>o[k]+=n[k])});return o}
+function normItems(list){return(list||[]).map(x=>{const ref=x.ref&&DB[x.ref]?x.ref:'';const qty=Math.max(.5,Math.round((+x.qty||1)*2)/2);let unit=null;if(!ref){const e=x.est||{};unit={};NK.forEach(k=>unit[k]=(+e[k]||0)/qty)}return{name:x.name||DB[ref]?.name||'',ref,qty,portion:x.portion||(ref?DB[ref].serving:''),unit}}).filter(x=>x.name)}
+const foodPrompt=(extra)=>`${ctx()}
+TASK: You are an expert Indian dietitian looking at ${nm()}'s ${S[pick][0]}. ${extra}
+Look very carefully before answering: count every roti, idli, dosa or piece; identify each katori (dal, sambar, sabzi, curd, chutney, pickle); judge rice amount in cups; notice oil or ghee shine, fried vs steamed, thick or thin gravy, tea or drinks, sweets. A standard steel katori holds about 150 ml and a thali plate is about 27 cm across; use them to judge portions. Expect ${st.profile.cuisine||'Indian home food'} (South Indian and Telugu dishes are common).
+REFERENCE FOODS (id: name, one serving):
+${DBLIST}
+For each item: if it matches a reference food, set "ref" to that id and "qty" to the number of servings in 0.5 steps (e.g. 2 rotis = 2, half katori = 0.5). If nothing matches, set "ref":"" and give "est" nutrition for the whole portion seen. Add separate items for extra ghee, oil or sugar only when clearly visible or mentioned.
+Return ONLY JSON: {"not_food":false,"dish":"short meal name in her language","items":[{"name":"item name in her language","ref":"","qty":1,"portion":"e.g. 1 katori","est":{"kcal":0,"protein":0,"carbs":0,"fiber":0,"fat":0,"satfat":0,"sugar":0,"sodium":0}}],"liver":1,"gut":1,"good":["max 3 short points"],"watch":["max 3 short points"],"tip":"one easy change or add-on next time","sakhi":"1-2 warm spoken sentences from Sakhi to ${nm()} about this meal, personal to her day so far","confidence":"low|medium|high"}
+"liver" and "gut" are 1-10 friendliness scores. All text in ${LANG[L()].ai}.`;
+$('#analyze').addEventListener('click',async()=>{const note=$('#note').value.trim();if(!photo&&!note){toast(t('needIn'));return}if(!st.settings.key){toast(t('needKey'));go('me');return}
+  const b=$('#analyze');b.disabled=true;b.textContent=t('reading');$('#cam').classList.add('scanning');
+  try{const parts=[{text:foodPrompt((note?`Her note: "${note}" (trust her note over the photo for amounts). `:'')+(photo?'The photo is attached.':'There is no photo; use her note.'))}];if(photo)parts.push({inline_data:{mime_type:'image/jpeg',data:b64(photo.big)}});
+    const a=pj(await gem(parts,{system:PERSONA(),json:true,model:st.settings.acc==='best'?M_BEST:M_FAST}));
+    if(a.not_food){$('#result').innerHTML=`<div class="card"><p>${t('notFood')}</p></div>`;return}
+    draft={a,items:normItems(a.items),note,when:new Date($('#when').value||Date.now())};renderDraft();speak(a.sakhi||'');$('#result').scrollIntoView({behavior:'smooth'})}
+  catch(e){toast(e.message)}finally{b.disabled=false;b.textContent=t('check');$('#cam').classList.remove('scanning')}});
+function analysisHTML(a,withTotals=true){const li=x=>(Array.isArray(x)?x:[]).map(s=>`<li>${esc(s)}</li>`).join('');const tot=a;
+  return `<div class="tot">${[['kcal','cal',''],['protein','pro','g'],['fiber','fib','g'],['carbs','carb','g'],['fat','fat','g'],['satfat','sat','g'],['sugar','sug','g'],['sodium','salt','mg']].map(([k,l,u])=>`<div><b>${Math.round(+tot[k]||0)}${u}</b><span>${t(l)}</span></div>`).join('')}</div>
+  ${(a.items||[]).length&&!withTotals?`<p class="small">${esc(a.items.map(i=>`${i.name} ×${i.qty}`).join(', '))}</p>`:''}
+  ${li(a.good)?`<p class="small" style="margin:0;color:var(--g)"><b>${t('good')}</b></p><ul class="small" style="margin-top:2px">${li(a.good)}</ul>`:''}
+  ${li(a.watch)?`<p class="small" style="margin:0;color:var(--r)"><b>${t('careful')}</b></p><ul class="small" style="margin-top:2px">${li(a.watch)}</ul>`:''}
+  ${a.tip?`<p class="small"><b style="color:#9a6700">${t('nextTime')}:</b> ${esc(a.tip)}</p>`:''}${a.confidence==='low'?`<p class="tiny mut">${t('unclear')}</p>`:''}`}
+function renderDraft(){if(!draft)return;const a=draft.a,sum=sumItems(draft.items);
+  $('#result').innerHTML=`<div class="card"><div class="react"><div class="ring-st"><div class="sk" id="skR"></div></div><div class="bubble" style="font-size:16px">${esc(a.sakhi||'')}</div></div>
+  <h2>${esc(a.dish||'')}</h2><p><span class="pill ${scoreC(+a.liver)}">${t('liver')} ${esc(a.liver)}/10</span></p>
+  <h3 style="margin-top:12px">${t('found')}</h3><p class="tiny mut">${t('fixHint')}</p>
+  <div class="items">${draft.items.map((it,i)=>{const n=itemN(it);return `<div class="it"><div class="nm"><b>${esc(it.name)}</b><span>${esc(it.ref?DB[it.ref].serving+' ×'+it.qty:it.portion)} · ${Math.round(n.kcal)} kcal${it.ref?'':' · '+t('est')}</span></div><div class="step"><button type="button" data-q="${i}" data-d="-0.5">−</button><span>${it.qty}</span><button type="button" data-q="${i}" data-d="0.5">+</button></div><button type="button" class="x" data-rm="${i}" aria-label="remove">✕</button></div>`}).join('')}</div>
+  <div class="row" style="flex-wrap:nowrap"><input id="addIt" placeholder="${t('addPh')}"><button type="button" class="soft" id="addItBtn" style="flex:none">${t('addItem')}</button></div>
+  ${analysisHTML({...sum,good:a.good,watch:a.watch,tip:a.tip,confidence:a.confidence})}
+  <div class="row"><button id="saveMeal">${t('saveMeal')}</button><button class="ghost" id="redo">${t('retry')}</button></div></div>`;
+  mountSakhi($('#skR'));
+  $('#saveMeal').onclick=async()=>{const s=sumItems(draft.items),w=draft.when,m={id:String(Date.now()),ts:+w,day:dayOf(w),type:pick,note:draft.note,thumb:photo?.thumb||'',a:{...draft.a,...s,items:draft.items.map(i=>({name:i.name,ref:i.ref,qty:i.qty,portion:i.portion,unit:i.unit}))}};
+    await putMeal(m);delete st.reviews[m.day];persist();toast(t('saved'));resetSnap(true);go('home')};
+  $('#redo').onclick=()=>$('#analyze').click();
+  $('#addItBtn').onclick=addItem;$('#addIt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addItem()}}}
+$('#result').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q&&draft){const it=draft.items[+q.dataset.q];it.qty=Math.max(.5,it.qty+ +q.dataset.d);renderDraft()}
+  const r=e.target.closest('[data-rm]');if(r&&draft){draft.items.splice(+r.dataset.rm,1);renderDraft()}});
+async function addItem(){const v=$('#addIt').value.trim();if(!v||!draft)return;const b=$('#addItBtn');b.disabled=true;
+  try{const r=pj(await gem([{text:`Turn this food note into items. Note: "${v}".\nREFERENCE FOODS:\n${DBLIST}\nReturn ONLY JSON {"items":[{"name":"name in ${LANG[L()].ai}","ref":"id or empty","qty":1,"portion":"","est":{"kcal":0,"protein":0,"carbs":0,"fiber":0,"fat":0,"satfat":0,"sugar":0,"sodium":0}}]}`}],{json:true}));draft.items.push(...normItems(r.items));renderDraft()}catch(e){toast(e.message)}b.disabled=false}
+
+/* ===== talk to Sakhi ===== */
+let askPhoto=null,sending=false;
+function renderChat(){$('#sugg').innerHTML=st.chat.length?'':['s1','s2','s3','s4','s5'].map(k=>`<button type="button" data-s="${k}">${t(k)}</button>`).join('');
+  $('#msgs').innerHTML=st.chat.map((m,i)=>`<div class="msg ${m.role==='user'?'user':'model'}">${m.voice?`<span class="tag">🎙 ${t('youSaid')}</span>`:''}${m.img?`<span class="tag">${t('photoSent')}</span>`:''}${esc(m.text).replace(/\n/g,'<br>')}${m.role==='model'?`<br><button class="re" data-say="${i}" type="button">🔊 ${t('hearAgain')}</button>`:''}</div>`).join('');
+  $('#voiceTog').textContent=st.settings.voice?t('voiceOn'):t('voiceOff');if(!rec&&!document.body.classList.contains('talking')&&!sending)setState('idle');$('#wave').innerHTML='<i></i>'.repeat(9)}
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='s4'){$('#askImg').click();$('#q').value=t('s4').replace(/\s*\(.*\)$/,'');return}$('#q').value=t(b.dataset.s);send()});
+$('#msgs').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(st.chat[+b.dataset.say]?.text||'')});
+$('#askImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{askPhoto=shrink(await loadImg(f),1600,.88);$('#attName').textContent=t('attached')}catch(er){toast(er.message)}});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('#send').addEventListener('click',()=>send());
-let sending=false;
-async function send(){if(sending)return;const q=$('#q').value.trim()||(askPhoto?'Please explain this photo.':'');if(!q)return;sending=true;stopSpeak();
-const hist=chat.slice(-14).map(m=>({role:m.role,parts:[{text:m.text}]}));chat.push({role:'user',text:q,img:!!askPhoto});renderChat();$('#q').value='';setState('thinking');
-try{const parts=[{text:q}];if(askPhoto)parts.push({inline_data:{mime_type:'image/jpeg',data:b64(askPhoto)}});
-const a=clean(await gemini(parts,{system:CHAT_SYS(),history:hist}));chat.push({role:'model',text:a});askPhoto=null;$('#attName').textContent='';LS.set('chat',chat.slice(-60));renderChat();speak(a)}
-catch(e){chat.pop();$('#q').value=q;renderChat();toast(e.message)}
-sending=false;const l=$('#msgs').lastElementChild;if(l)l.scrollIntoView({behavior:'smooth',block:'nearest'})}
-$('#mic').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(rec){rec.stop();return}if(!SR){toast('Voice is not supported in this browser. Please type, or open in Chrome.');return}
-stopSpeak();rec=new SR();rec.lang=LANGS[profile.lang]||'en-IN';rec.interimResults=true;rec.maxAlternatives=1;
-rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;$('#q').value=t};
-rec.onerror=e=>{toast(e.error==='not-allowed'?'Please allow the microphone for this page.':e.error==='no-speech'?'I could not hear you. Tap and speak again.':'Voice did not work. Try again.')};
-rec.onend=()=>{rec=null;setState('idle');if($('#q').value.trim())send()};
-try{rec.start();setState('listening')}catch(e){rec=null}});
-$('#voiceTog').addEventListener('click',()=>{settings.voice=!settings.voice;LS.set('settings',settings);if(!settings.voice)stopSpeak();renderChat()});
-$('#clearChat').addEventListener('click',()=>{if(confirm('Start a fresh conversation?')){chat=[];LS.set('chat',chat);renderChat()}});
-/* ---------- me ---------- */
-$('#p-lang').innerHTML=Object.keys(LANGS).map(l=>`<option>${l}</option>`).join('');
-function fillMe(){['name','age','sex','height','weight','activity','diet','cuisine','other','lang'].forEach(k=>{const el=$('#p-'+k);if(el)el.value=profile[k]??''});$('#meTitle').textContent=nm()+"'s profile";
-$('#conds').innerHTML=CONDS.map(c=>`<label><input type="checkbox" value="${esc(c)}" ${profile.conds.includes(c)?'checked':''}>${esc(c)}</label>`).join('');
-$('#s-key').value=settings.key;const sm=$('#s-model');if(![...sm.options].some(o=>o.value===settings.model))sm.add(new Option(settings.model,settings.model));sm.value=settings.model;
-renderStats();renderMedEdit();renderWChart()}
-function renderStats(){const t=targets();if(!t){$('#statCard').innerHTML='<h2>Her numbers</h2><p class="mut">Add age, height and weight below to see BMI and daily targets.</p>';return}
-$('#statCard').innerHTML=`<h2>Her numbers</h2><div class="stats"><div><b>${t.bmi.toFixed(1)}</b><span>BMI · ${bmiLabel(t.bmi)}</span></div><div><b>${t.kcal}</b><span>kcal a day${t.lose?' · gentle loss':''}</span></div><div><b>${t.protein} g</b><span>Protein a day</span></div><div><b>${t.fiber} g</b><span>Fibre a day</span></div><div><b>${t.glasses}</b><span>Glasses of water</span></div><div><b>${t.goalW} kg</b><span>Healthy weight up to</span></div></div>
-<p class="small mut" style="margin-top:10px">Indian (Asian) BMI cut-offs. For fatty liver, losing 5–10% of weight slowly helps the liver a lot. These are general targets; her doctor may set different ones.</p>`}
-function renderWChart(){const w=weights.slice(-12);if(w.length<2){$('#wchart').innerHTML=`<p class="mut small">${w.length?`Today: ${esc(w[0].kg)} kg. `:''}Update the weight in the profile every week to see the journey here.</p>`;return}
-const W=320,H=150,ks=w.map(x=>+x.kg),mn=Math.min(...ks)-1,mx=Math.max(...ks)+1,X=i=>20+i*(W-40)/(w.length-1),Y=v=>H-24-(v-mn)/(mx-mn)*(H-44);
-const pts=w.map((x,i)=>`${X(i).toFixed(1)},${Y(+x.kg).toFixed(1)}`).join(' ');
-$('#wchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#ffb020" stroke-width="3" stroke-linejoin="round"/>${w.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(+x.kg).toFixed(1)}" r="4" fill="#ffb020"/>`).join('')}
-<text x="${X(0)}" y="${H-4}" font-size="11" fill="#a7c3b8">${esc(w[0].day.slice(5))}</text><text x="${X(w.length-1)}" y="${H-4}" font-size="11" fill="#a7c3b8" text-anchor="end">${esc(w.at(-1).day.slice(5))}</text>
-<text x="${X(w.length-1)}" y="${Y(+w.at(-1).kg)-10}" font-size="14" fill="#f6f2e7" text-anchor="end" font-weight="700">${esc(w.at(-1).kg)} kg</text></svg>
-<p class="small mut">${(ks.at(-1)-ks[0]).toFixed(1)} kg since ${esc(w[0].day)}</p>`}
+async function send(audio){if(sending)return;const q=$('#q').value.trim()||(askPhoto&&!audio?t('s4'):'');if(!q&&!audio)return;if(!st.settings.key){toast(t('needKey'));return}sending=true;stopSpeak();
+  const hist=st.chat.slice(-14).map(m=>({role:m.role,parts:[{text:m.text}]}));let tmp=null;
+  if(!audio){st.chat.push({role:'user',text:q,img:!!askPhoto});$('#q').value=''}renderChat();setState('thinking');
+  try{let reply;
+    if(audio){const r=pj(await gem([{text:`${nm()} is speaking to you in the attached audio (most likely ${LANG[L()].ai.split(',')[0]}, possibly mixed with English). First write exactly what she said, in the script of the language she used. Then reply to her as Sakhi. Return ONLY JSON {"heard":"her words","reply":"your reply"}. If the audio is silent or unclear, set heard to "" and reply asking her gently to say it again.`},{inline_data:{mime_type:'audio/wav',data:audio}}],{system:CHAT_SYS(),history:hist,json:true}));
+      if(r.heard)st.chat.push({role:'user',text:r.heard,voice:true});reply=clean(r.reply||t('heardNothing'))}
+    else{const parts=[{text:q}];if(askPhoto)parts.push({inline_data:{mime_type:'image/jpeg',data:b64(askPhoto)}});reply=clean(await gem(parts,{system:CHAT_SYS(),history:hist}))}
+    st.chat.push({role:'model',text:reply});askPhoto=null;$('#attName').textContent='';persist();renderChat();setState('thinking');speak(reply).then(()=>{if(!document.body.classList.contains('talking'))setState('idle')})}
+  catch(e){if(!audio){st.chat.pop();$('#q').value=q}renderChat();toast(e.message)}
+  sending=false;const l=$('#msgs').lastElementChild;if(l)l.scrollIntoView({behavior:'smooth',block:'nearest'})}
+async function finishRec(){const a=stopRecRaw();setState('idle');if(!a){toast(t('heardNothing'));return}send(a)}
+$('#mic').addEventListener('click',async()=>{if(document.body.classList.contains('talking')){stopSpeak();return}if(rec){finishRec();return}if(sending)return;
+  if(!st.settings.key){toast(t('needKey'));return}stopSpeak();try{await startRec();setState('listening')}catch(e){toast(e.message)}});
+$('#voiceTog').addEventListener('click',()=>{st.settings.voice=!st.settings.voice;persist();if(!st.settings.voice)stopSpeak();renderChat()});
+$('#clearChat').addEventListener('click',()=>{if(confirm(t('freshQ'))){st.chat=[];persist();renderChat()}});
+
+/* ===== profile ===== */
 let medDraft=[];
-function renderMedEdit(init=true){if(init)medDraft=meds.map(m=>({...m}));$('#medEdit').innerHTML=medDraft.map((m,i)=>`<div class="medrow"><input data-mi="${i}" data-mk="name" value="${esc(m.name)}" placeholder="Medicine name"><input type="time" data-mi="${i}" data-mk="time" value="${esc(m.time)}"><button type="button" data-mdel="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="mut small">No medicines added.</p>'}
+function fillMe(){applyI18n();const p=st.profile;
+  $('#acct').innerHTML=user?`${user.photoURL?`<img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<div><b>${esc(user.displayName||'')}</b><br><span class="small mut">${esc(user.email||'')}</span><br><span class="pill">✓ ${t('signedIn')}</span></div>`:`<span class="ph"></span><div style="flex:1"><b>${t('localMode')}</b><br><button class="soft" id="goSign" style="margin-top:8px;min-height:44px">${t('signInNow')}</button></div>`;
+  $('#goSign')?.addEventListener('click',()=>{LS.set('ms_mode','');location.reload()});
+  $('#pLangs').innerHTML=Object.entries(LANG).map(([k,v])=>`<button type="button" data-pl="${k}" aria-pressed="${L()===k}">${v.name}</button>`).join('');
+  $('#p-name').value=p.name;$('#p-age').value=p.age;$('#p-height').value=p.height;$('#p-weight').value=p.weight;$('#p-cuisine').value=p.cuisine;
+  $('#p-sex').innerHTML=['female','male'].map(s=>`<option value="${s}" ${p.sex===s?'selected':''}>${t(s)}</option>`).join('');
+  $('#p-activity').innerHTML=['a1','a2','a3','a4'].map(s=>`<option value="${s}" ${p.activity===s?'selected':''}>${t(s)}</option>`).join('');
+  $('#p-diet').innerHTML=['d1','d2','d3'].map(s=>`<option value="${s}" ${p.diet===s?'selected':''}>${t(s)}</option>`).join('');
+  $('#pConds').innerHTML=CONDS.map(c=>`<button type="button" data-pc="${c[0]}" aria-pressed="${p.conds.includes(c[0])}">${c[1+LANG[L()].i]}</button>`).join('');
+  $('#s-key').value=st.settings.key;$('#s-acc').innerHTML=`<option value="fast" ${st.settings.acc!=='best'?'selected':''}>${t('accFast')}</option><option value="best" ${st.settings.acc==='best'?'selected':''}>${t('accBest')}</option>`;
+  renderStats();medDraft=st.meds.map(m=>({...m}));renderMedEdit();renderWChart()}
+$('#pLangs').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;st.profile.lang=b.dataset.pl;st.greet={};persist();fillMe()});
+$('#pConds').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;const c=st.profile.conds,v=b.dataset.pc;st.profile.conds=c.includes(v)?c.filter(x=>x!==v):c.concat(v);b.setAttribute('aria-pressed',st.profile.conds.includes(v))});
+$('#saveP').addEventListener('click',()=>{const p=st.profile;p.name=$('#p-name').value.trim();p.age=$('#p-age').value;p.height=$('#p-height').value;p.weight=$('#p-weight').value;p.sex=$('#p-sex').value;p.activity=$('#p-activity').value;p.diet=$('#p-diet').value;p.cuisine=$('#p-cuisine').value.trim();logWeight();st.greet={};persist();renderStats();renderWChart();toast(t('savedOk'))});
+function renderStats(){const g=targets();if(!g){$('#statCard').innerHTML=`<h2>${t('numbers')}</h2><p class="mut">${t('numEmpty')}</p>`;return}
+  $('#statCard').innerHTML=`<h2>${t('numbers')}</h2><div class="stats"><div><b>${g.bmi.toFixed(1)}</b><span>BMI · ${bmiL(g.bmi)}</span></div><div><b>${g.kcal}</b><span>${t('kcalDay')}</span></div><div><b>${g.protein} g</b><span>${t('proDay')}</span></div><div><b>30 g</b><span>${t('fibDay')}</span></div><div><b>${g.glasses}</b><span>${t('waterDay')}</span></div><div><b>${g.goalW} kg</b><span>${t('healthyW')}</span></div></div><p class="tiny mut" style="margin-top:10px">${t('numNote')}</p>`}
+function renderWChart(){const w=st.weights.slice(-12);if(w.length<2){$('#wchart').innerHTML=`<p class="mut small">${w.length?`${esc(w[0].kg)} kg · `:''}${t('wjEmpty')}</p>`;return}
+  const W=320,H=140,ks=w.map(x=>+x.kg),mn=Math.min(...ks)-1,mx=Math.max(...ks)+1,X=i=>16+i*(W-32)/(w.length-1),Y=v=>H-22-(v-mn)/(mx-mn)*(H-40),pts=w.map((x,i)=>`${X(i).toFixed(1)},${Y(+x.kg).toFixed(1)}`).join(' ');
+  $('#wchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#16916a" stroke-width="3" stroke-linejoin="round"/>${w.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(+x.kg).toFixed(1)}" r="4" fill="#16916a"/>`).join('')}</svg><p class="small mut">${(ks.at(-1)-ks[0]).toFixed(1)} kg ${t('since')} ${esc(w[0].day)} · ${esc(w.at(-1).kg)} kg</p>`}
+function renderMedEdit(){$('#medEdit').innerHTML=medDraft.map((m,i)=>`<div class="medrow"><input data-mi="${i}" data-mk="name" value="${esc(m.name)}" placeholder="${t('medName')}"><input type="time" data-mi="${i}" data-mk="time" value="${esc(m.time)}"><button type="button" data-md="${i}" aria-label="remove">✕</button></div>`).join('')||`<p class="mut small">${t('noMedsYet')}</p>`}
 $('#medEdit').addEventListener('input',e=>{const el=e.target;if(el.dataset.mi!=null)medDraft[+el.dataset.mi][el.dataset.mk]=el.value});
-$('#medEdit').addEventListener('click',e=>{const b=e.target.closest('[data-mdel]');if(b){medDraft.splice(+b.dataset.mdel,1);renderMedEdit(false)}});
-$('#addMed').addEventListener('click',()=>{medDraft.push({id:'m'+Date.now(),name:'',time:'09:00'});renderMedEdit(false)});
-$('#saveMeds').addEventListener('click',()=>{meds=medDraft.filter(m=>m.name.trim()).map(m=>({...m,name:m.name.trim()}));LS.set('meds',meds);renderMedEdit();toast('Medicines saved')});
-$('#pf').addEventListener('submit',e=>{e.preventDefault();['name','age','sex','height','weight','activity','diet','cuisine','other','lang'].forEach(k=>profile[k]=$('#p-'+k).value.trim());if(!profile.name)profile.name='Maa';
-profile.conds=$$('#conds input:checked').map(i=>i.value);saveProfile();renderStats();renderWChart();toast('Saved')});
-function saveProfile(){LS.set('profile',profile);if(+profile.weight){weights=weights.filter(w=>w.day!==today());weights.push({day:today(),kg:+profile.weight});LS.set('weights',weights)}greets={};LS.set('greets',greets)}
-$('#saveKey').addEventListener('click',()=>{settings.key=$('#s-key').value.trim();settings.model=$('#s-model').value;LS.set('settings',settings);toast('Settings saved')});
-$('#testKey').addEventListener('click',async()=>{settings.key=$('#s-key').value.trim();settings.model=$('#s-model').value;LS.set('settings',settings);const b=$('#testKey');b.disabled=true;b.textContent='Testing…';
-try{await gemini([{text:'Reply with the single word OK.'}]);toast('Working with '+settings.model)}catch(e){toast(e.message)}b.disabled=false;b.textContent='Test key'});
-$('#mkLink').addEventListener('click',async()=>{if(!settings.key){toast('Save the key first.');return}const u=location.origin+location.pathname+'#key='+encodeURIComponent(settings.key);$('#linkOut').textContent=u;try{await navigator.clipboard.writeText(u);toast('Link copied. Send it to Maa.')}catch(e){toast('Copy the link shown below.')}});
-$('#copyBak').addEventListener('click',async()=>{const d=JSON.stringify({profile,meals,weights,chat,reviews,water,meds,taken});try{await navigator.clipboard.writeText(d);toast('Backup copied.')}catch(e){$('#bak').value=d;toast('Copy the text in the box.')}});
-$('#restore').addEventListener('click',()=>{try{const d=JSON.parse($('#bak').value);if(!d.profile||!Array.isArray(d.meals))throw 0;profile=Object.assign(profile,d.profile);meals=d.meals;weights=d.weights||[];chat=d.chat||[];reviews=d.reviews||{};water=d.water||{};meds=d.meds||[];taken=d.taken||{};
-Object.entries({profile,meals,weights,chat,reviews,water,meds,taken}).forEach(([k,v])=>LS.set(k,v));fillMe();toast('Backup restored')}catch(e){toast('That backup text is not valid.')}});
-$('#wipe').addEventListener('click',()=>{if(!confirm('Delete ALL data on this phone? This cannot be undone.'))return;['profile','meals','weights','chat','reviews','water','meds','taken','greets'].forEach(k=>{try{localStorage.removeItem('hd_'+k)}catch(e){}});location.reload()});
-$('#redoOnb').addEventListener('click',()=>startOnb());
-/* ---------- onboarding (Sakhi asks) ---------- */
-let step=0;const ftin=()=>{const c=+profile.height||152;const i=Math.round(c/2.54);return[Math.floor(i/12),i%12]};
-const STEPS=[
-{q:()=>`<b>Namaste!</b><br>I am Sakhi, your health friend. Which language should I speak?`,body:()=>`<div class="bigchoice">${Object.keys(LANGS).map(l=>`<button type="button" data-pick="lang" aria-pressed="${profile.lang===l}">${l}</button>`).join('')}</div>`},
-{q:()=>`What should I call you?`,body:()=>`<input id="o-name" value="${esc(profile.name||'Maa')}">`,save:()=>{profile.name=$('#o-name').value.trim()||'Maa'}},
-{q:()=>`${esc(nm())}, how old are you?`,body:()=>`<input id="o-age" type="number" inputmode="numeric" value="${esc(profile.age)}" placeholder="Age in years">`,save:()=>{profile.age=$('#o-age').value}},
-{q:()=>`How tall are you?`,body:()=>{const[f,i]=ftin();return `<div class="row"><label class="f"><span>Feet</span><input id="o-ft" type="number" inputmode="numeric" value="${f}"></label><label class="f"><span>Inches</span><input id="o-in" type="number" inputmode="numeric" value="${i}"></label></div>`},save:()=>{profile.height=String(Math.round(((+$('#o-ft').value||0)*12+(+$('#o-in').value||0))*2.54))}},
-{q:()=>`And your weight today? Don't worry, it stays between us!`,body:()=>`<input id="o-w" type="number" inputmode="decimal" step="0.1" value="${esc(profile.weight)}" placeholder="Weight in kg">`,save:()=>{profile.weight=$('#o-w').value}},
-{q:()=>`What should I help you with? Tap all that apply.`,body:()=>`<div class="bigchoice">${CONDS.map(c=>`<button type="button" data-cond="${esc(c)}" aria-pressed="${profile.conds.includes(c)}">${esc(c)}</button>`).join('')}</div>`},
-{q:()=>`What do you usually eat, ${esc(nm())}?`,body:()=>`<div class="bigchoice" style="margin-bottom:12px">${['vegetarian','eggetarian','non-vegetarian','Jain'].map(d=>`<button type="button" data-pick="diet" aria-pressed="${profile.diet===d}">${d}</button>`).join('')}</div><input id="o-cu" value="${esc(profile.cuisine)}" placeholder="e.g. Bengali food, rice twice a day, chai with sugar">`,save:()=>{profile.cuisine=$('#o-cu').value.trim()}},
-{q:()=>`Last thing! Paste the Google AI key so I can see your food. <span class="small">(Your son can do this.)</span>`,body:()=>`<input id="o-key" type="password" value="${esc(settings.key)}" placeholder="AIza…"><p class="small mut" style="margin-top:8px">Get it free at <a style="color:var(--mari)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. You can skip and add it later in Profile.</p>`,save:()=>{const k=$('#o-key').value.trim();if(k){settings.key=k;LS.set('settings',settings)}}}];
-function drawOnb(){const s=STEPS[step];$('#onbQ').innerHTML=s.q();$('#onbBody').innerHTML=s.body();$('#dots').innerHTML=STEPS.map((_,i)=>`<i class="${i===step?'on':''}"></i>`).join('');$('#onbBack').style.visibility=step?'visible':'hidden';$('#onbNext').textContent=step===STEPS.length-1?"Let's begin":'Next';const f=$('#onbBody input');if(f&&step)f.focus()}
-$('#onbBody').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){profile[p.dataset.pick]=p.textContent;drawOnb()}const c=e.target.closest('[data-cond]');if(c){const v=c.dataset.cond;profile.conds=profile.conds.includes(v)?profile.conds.filter(x=>x!==v):profile.conds.concat(v);c.setAttribute('aria-pressed',profile.conds.includes(v))}});
-$('#onbNext').addEventListener('click',()=>{STEPS[step].save?.();if(step<STEPS.length-1){step++;drawOnb();return}profile.onboarded=true;saveProfile();$('#onb').classList.remove('on');renderHome();toast('Welcome, '+nm()+'!')});
-$('#onbBack').addEventListener('click',()=>{STEPS[step].save?.();if(step>0){step--;drawOnb()}});
-function startOnb(){step=0;$('#onb').classList.add('on');drawOnb()}
-/* ---------- sparks ---------- */
-{const cv=$('#sparks'),c=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,P=[];
-const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'};size();addEventListener('resize',size);
-for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,s:.0002+Math.random()*.0006,a:Math.random()*6.28,h:Math.random()<.7?'255,176,32':'53,224,143'});
-const draw=()=>{c.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;p.a+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H,rr=p.r*(devicePixelRatio||1);
-const g=c.createRadialGradient(x,y,0,x,y,rr*6);g.addColorStop(0,`rgba(${p.h},.75)`);g.addColorStop(1,`rgba(${p.h},0)`);c.fillStyle=g;c.beginPath();c.arc(x,y,rr*6,0,6.28);c.fill()}
-if(!rm&&!document.hidden)requestAnimationFrame(draw)};
-draw();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm)draw()})}
-/* ---------- start ---------- */
-{const cut=Date.now()-30*864e5;let ch=false;meals.forEach(m=>{if(m.ts<cut&&m.thumb){m.thumb='';ch=true}});if(ch)LS.set('meals',meals)}
-resetSnap(true);renderHome();setInterval(()=>{if($('#v-home').classList.contains('on'))renderMeds()},60000);
-if(!profile.onboarded)startOnb();
-}
+$('#medEdit').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b){medDraft.splice(+b.dataset.md,1);renderMedEdit()}});
+$('#addMed').addEventListener('click',()=>{medDraft.push({id:'m'+Date.now(),name:'',time:'09:00'});renderMedEdit()});
+$('#saveMeds').addEventListener('click',()=>{st.meds=medDraft.filter(m=>m.name.trim()).map(m=>({...m,name:m.name.trim()}));persist();medDraft=st.meds.map(m=>({...m}));renderMedEdit();toast(t('savedOk'))});
+$('#saveKey').addEventListener('click',()=>{st.settings.key=$('#s-key').value.trim();st.settings.acc=$('#s-acc').value;ttsBroken=false;persist();toast(t('savedOk'))});
+$('#testKey').addEventListener('click',async()=>{st.settings.key=$('#s-key').value.trim();st.settings.acc=$('#s-acc').value;ttsBroken=false;persist();const b=$('#testKey');b.disabled=true;try{await gem([{text:'Reply with OK.'}]);toast('✓ '+t('works'))}catch(e){toast(e.message)}b.disabled=false});
+$('#outBtn').addEventListener('click',async()=>{if(!confirm(t('outQ')))return;LS.set('ms_mode','');if(mode==='cloud'&&fb){try{await fb.au.signOut(auth)}catch(e){}}location.reload()});
+
+/* ===== boot ===== */
+let pendingKey='';if(location.hash.startsWith('#key=')){pendingKey=decodeURIComponent(location.hash.slice(5));history.replaceState(null,'',location.pathname+location.search)}
+function afterLoad(){if(pendingKey){st.settings.key=pendingKey;pendingKey='';persist()}if(!st.profile.lang)st.profile.lang=LS.get('ms_lang','')||'';if(!st.profile.onboarded){ob=st.profile.lang?1:0;drawOb()}else startApp()}
+function startApp(){applyI18n();show('app');resetSnap(true);go('home')}
+setInterval(()=>{if($('#v-home').classList.contains('on')&&$('#app').classList.contains('on'))renderMeds()},60000);
+(async()=>{applyI18n();$('#splashTxt').textContent=t('loading');
+  if(LS.get('ms_mode','')==='local'){mode='local';merge(LS.get(ckey(),null));afterLoad();return}
+  try{const base=`https://www.gstatic.com/firebasejs/${FBV}/`;const[ap,au,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+    fb={au,fs};const app=ap.initializeApp(FB);auth=au.getAuth(app);try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch(e){db=fs.getFirestore(app)}
+    au.getRedirectResult(auth).catch(()=>toast(t('signFail')));
+    let first=true;au.onAuthStateChanged(auth,async u=>{if(!u){user=null;if(first)renderSignin();first=false;return}first=false;user=u;mode='cloud';
+      st=JSON.parse(JSON.stringify(DEF));merge(LS.get(ckey(),null));if(st.profile.onboarded)afterLoad();
+      try{await loadCloud()}catch(e){console.warn('cloud load',e)}
+      if(!st.profile.name&&u.displayName&&!st.profile.onboarded)st.profile.name='';
+      if($('#app').classList.contains('on')){applyI18n();go('home')}else afterLoad()})}
+  catch(e){console.warn('Firebase failed to load',e);renderSignin();$('#gBtn').disabled=true}
+})();
+/* gentle background sparkle on the Sakhi banner is CSS-only; nothing else runs in the background */
 </script>
 </body>
 </html>
